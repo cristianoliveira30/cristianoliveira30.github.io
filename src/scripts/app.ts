@@ -145,8 +145,11 @@ if (!reduceMotion) {
   const mm = gsap.matchMedia()
 
   // Hero stays pinned while the rest of the page slides up over it (it shrinks and darkens underneath).
-  ScrollTrigger.create({ trigger: '[data-hero]', start: 'top top', end: 'bottom top', pin: true, pinSpacing: false })
-  gsap.timeline({ scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } })
+  // Pin only once the hero's END reaches the bottom of the screen: on phones the hero is taller than
+  // the viewport and must be fully scrolled through before the next part starts covering it.
+  const coverRange = { trigger: '[data-hero]', start: 'bottom bottom', end: () => `+=${window.innerHeight}`, invalidateOnRefresh: true }
+  ScrollTrigger.create({ ...coverRange, pin: true, pinSpacing: false })
+  gsap.timeline({ scrollTrigger: { ...coverRange, scrub: true } })
     .to('[data-hero-inner]', { scale: 0.86, yPercent: -4, ease: 'none' }, 0)
     .to('[data-hero-shade]', { opacity: 0.8, ease: 'none' }, 0)
     .to('.hero-grid', { scale: 1.3, ease: 'none' }, 0)

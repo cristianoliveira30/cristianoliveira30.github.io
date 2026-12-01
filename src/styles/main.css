@@ -918,8 +918,9 @@
 /* ---------- stacked hero, sideways projects, diagrams ---------- */
 
 @layer components {
+  /* shrinks towards what is on screen when the cover starts: the bottom of the hero */
   .hero-inner {
-    transform-origin: 50% 30%;
+    transform-origin: 50% 100%;
   }
 
   .hero-shade {
@@ -961,8 +962,10 @@
     padding: 5rem 1.25rem;
   }
 
+  /* minmax(0, …) and min-width: 0 let wide children (diagrams) scroll inside instead of widening the page */
   .project-panel-inner {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     max-width: 90rem;
     gap: 2.5rem;
@@ -971,6 +974,11 @@
 
   .project-intro {
     min-height: 70svh;
+  }
+
+  .project-copy,
+  .project-visual {
+    min-width: 0;
   }
 
   .project-intro-inner {
