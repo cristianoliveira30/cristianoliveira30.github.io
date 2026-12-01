@@ -1,0 +1,37 @@
+---
+import { ArrowUpRight, Menu } from '@lucide/astro'
+
+import LanguageSelect from '@/components/LanguageSelect.astro'
+import T from '@/components/T.astro'
+import { navigationItems } from '@/data/navigation'
+import { i18nAttr } from '@/i18n'
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50">
+  <div class="container-x flex h-16 items-center justify-between lg:h-20">
+    <a class="brand-mark" href="#inicio" {...i18nAttr('aria-label', 'nav.home')}>CO</a>
+
+    <nav class="hidden items-center gap-8 md:flex" {...i18nAttr('aria-label', 'nav.main')}>
+      {navigationItems.map((item) => <a class="nav-link" href={item.href}><T k={item.labelKey} /></a>)}
+    </nav>
+
+    <div class="hidden items-center gap-3 md:flex">
+      <LanguageSelect />
+      <a class="header-action" href="#contato">
+        <T k="nav.contact" />
+        <ArrowUpRight aria-hidden="true" size={17} />
+      </a>
+    </div>
+
+    <details class="mobile-menu relative md:hidden" data-mobile-menu>
+      <summary class="icon-button" {...i18nAttr('aria-label', 'nav.open')}>
+        <Menu aria-hidden="true" size={22} />
+      </summary>
+      <nav class="mobile-nav absolute right-0 top-12 w-56 rounded-xl border border-border bg-surface p-2 shadow-2xl" {...i18nAttr('aria-label', 'nav.mobile')}>
+        {navigationItems.map((item) => <a class="mobile-nav-link" href={item.href}><T k={item.labelKey} /></a>)}
+        <a class="mobile-nav-link text-white" href="#contato"><T k="nav.contact" /></a>
+        <div class="border-t border-border p-2 pt-3"><LanguageSelect /></div>
+      </nav>
+    </details>
+  </div>
+</header>

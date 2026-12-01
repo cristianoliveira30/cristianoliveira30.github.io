@@ -1,0 +1,67 @@
+---
+import type { Diagram } from '@/data/diagrams'
+import { i18nAttr, t, type MessageKey } from '@/i18n'
+
+interface Props {
+  id: string
+  data: Diagram
+  altKey: MessageKey
+}
+
+const { id, data, altKey } = Astro.props
+const toneColor = { blue: '#60a5fa', purple: '#a78bfa', emerald: '#34d399' }
+const toneOf = (nodeId: string) => toneColor[data.nodes.find((node) => node.id === nodeId)?.tone ?? 'blue']
+---
+
+<figure class="diagram" data-diagram data-lenis-prevent-horizontal>
+  <svg viewBox={`0 0 1280 ${data.height}`} role="group" {...i18nAttr('aria-label', altKey)}>
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#a1a1aa" />
+      </marker>
+    </defs>
+
+    {data.edges.map((edge, index) => {
+      const [x1, y1, x2, y2] = edge.d
+      return (
+        <g class:list={['edge', { 'edge-dashed': edge.dashed }]} data-from={edge.from} data-to={edge.to} style={`--flow:${toneOf(edge.from)};--len:${Math.hypot(x2 - x1, y2 - y1).toFixed(1)};--i:${data.nodes.length + index}`}>
+          <line class="edge-base" x1={x1} y1={y1} x2={x2} y2={y2} marker-end={`url(#${id}-arrow)`} />
+          <line class="edge-flow" x1={x1} y1={y1} x2={x2} y2={y2} />
+          {edge.label && <text class="edge-label" x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 10} text-anchor="middle">{edge.label}</text>}
+        </g>
+      )
+    })}
+
+    {data.nodes.map((node, index) => (
+      <g
+        class="node"
+        tabindex="0"
+        role="button"
+        style={`--tone:${toneColor[node.tone]};--i:${index}`}
+        data-node={node.id}
+        data-title={node.title}
+        data-info-pt={node.info.pt}
+        data-info-en={node.info.en}
+        data-info-de={node.info.de}
+        aria-label={`${node.title}: ${node.info.en}`}
+      >
+        <rect class="node-box" x={node.x} y={node.y} width={node.w} height={node.h} rx="14" />
+        <text class="node-title" x={node.x + node.w / 2} y={node.y + node.h / 2 - (node.sub.length - 1) * 12 - 2} text-anchor="middle">{node.title}</text>
+        {node.sub.map((line, index) => (
+          <text class="node-sub" x={node.x + node.w / 2} y={node.y + node.h / 2 - (node.sub.length - 1) * 12 + 28 + index * 24} text-anchor="middle">{line}</text>
+        ))}
+        <circle class="node-hint" cx={node.x + node.w - 18} cy={node.y + 18} r="5" />
+      </g>
+    ))}
+  </svg>
+
+  <div class="diagram-pop" role="tooltip" data-diagram-pop hidden>
+    <strong></strong>
+    <p></p>
+  </div>
+
+  <figcaption class="diagram-footer">
+    <span class="sr-only" data-i18n="diagram.hint">{t('diagram.hint')}</span>
+    {data.footer}
+  </figcaption>
+</figure>

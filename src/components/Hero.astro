@@ -1,0 +1,54 @@
+---
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, MapPin } from '@lucide/astro'
+
+import BrandIcon from '@/components/BrandIcon.astro'
+import CodePanel from '@/components/CodePanel.astro'
+import T from '@/components/T.astro'
+import { profileLinks } from '@/data/navigation'
+import { i18n, t } from '@/i18n'
+---
+
+<section id="inicio" class="hero-section" aria-labelledby="hero-title" data-hero>
+  <div class="hero-shade" aria-hidden="true" data-hero-shade></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container-x hero-inner relative grid min-h-svh items-center gap-14 pb-24 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pt-32" data-hero-inner>
+    <div class="max-w-3xl" data-hero-copy>
+      <p class="hero-in text-2xl font-semibold tracking-tight text-white sm:text-3xl">Cristian Oliveira</p>
+      <p class="hero-in mt-2 text-lg text-muted sm:text-xl"><T k="hero.role" /></p>
+      <h1 id="hero-title" class="hero-title mt-10">
+        <span class="hero-line" data-split {...i18n('hero.title1')}>{t('hero.title1')}</span>
+        <span class="hero-line text-gradient" data-split {...i18n('hero.title2')}>{t('hero.title2')}</span>
+      </h1>
+      <p class="hero-in mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg"><T k="hero.description" /></p>
+      <p class="hero-in mt-5 flex items-center gap-2 text-sm text-zinc-400">
+        <MapPin class="shrink-0 text-blue-400" aria-hidden="true" size={16} />
+        <T k="hero.location" />
+      </p>
+
+      <div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row">
+        <a class="button-base button-primary magnetic" href="#projetos">
+          <T k="hero.projects" />
+          <ArrowRight aria-hidden="true" size={18} stroke-width={1.8} />
+        </a>
+        <button type="button" class="button-base button-secondary magnetic" data-cv-open>
+          <T k="hero.cv" />
+          <ArrowDownToLine aria-hidden="true" size={18} stroke-width={1.8} />
+        </button>
+      </div>
+
+      <div class="hero-in mt-8 flex flex-wrap gap-6">
+        <a class="social-link" href={profileLinks.github} target="_blank" rel="noreferrer"><BrandIcon name="github" /><span>GitHub</span><ArrowUpRight aria-hidden="true" size={15} /></a>
+        <a class="social-link" href={profileLinks.linkedin} target="_blank" rel="noreferrer"><BrandIcon name="linkedin" /><span>LinkedIn</span><ArrowUpRight aria-hidden="true" size={15} /></a>
+      </div>
+    </div>
+
+    <div class="hero-side" data-hero-side>
+      <CodePanel />
+    </div>
+  </div>
+  <a class="hero-cue" href="#sobre" aria-hidden="true" tabindex="-1">
+    <span data-i18n="hero.scroll">{t('hero.scroll')}</span>
+    <ArrowDown size={16} />
+  </a>
+</section>

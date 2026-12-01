@@ -1,0 +1,49 @@
+---
+import { Check } from '@lucide/astro'
+
+import SectionHeading from '@/components/SectionHeading.astro'
+import T from '@/components/T.astro'
+import { education, experience } from '@/data/experience'
+---
+
+<section id="experiencia" class="section-shell border-t border-white/5" aria-labelledby="experience-title">
+  <div class="container-x">
+    <SectionHeading id="experience-title" title="experience.title" description="experience.description" />
+
+    <ol class="timeline mt-14 border-y border-border" data-timeline>
+      <span class="timeline-progress" aria-hidden="true" data-timeline-progress></span>
+      {experience.map((item) => (
+        <li class="timeline-item grid gap-4 border-b border-border py-8 last:border-b-0 lg:grid-cols-[15rem_1fr] lg:gap-10" data-reveal>
+          <p class="font-mono text-xs text-blue-400 sm:text-sm"><T k={item.periodKey} /></p>
+          <div>
+            <h3 class="text-xl font-semibold text-white sm:text-2xl">
+              <T k={item.roleKey} />
+              {item.org && <span class="block text-base font-normal text-muted sm:inline"> · {item.org}</span>}
+            </h3>
+            <ul class="mt-4 space-y-2">
+              {item.bulletKeys.map((key) => (
+                <li class="flex gap-2 text-sm leading-6 text-zinc-300 sm:text-base">
+                  <Check class="mt-1 shrink-0 text-emerald-400" aria-hidden="true" size={16} />
+                  <T k={key} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="mt-14 text-xl font-semibold text-white sm:text-2xl" data-reveal><T k="experience.education" /></h3>
+    <ul class="mt-6 border-y border-border">
+      {education.map((item) => (
+        <li class="grid gap-2 border-b border-border py-6 last:border-b-0 lg:grid-cols-[15rem_1fr] lg:gap-10" data-reveal>
+          <p class="font-mono text-xs text-blue-400 sm:text-sm"><T k={item.periodKey} /></p>
+          <p class="text-base text-zinc-200">
+            <span class="font-semibold text-white"><T k={item.roleKey} /></span>
+            {item.org && <span class="text-muted"> · {item.org}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

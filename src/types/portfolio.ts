@@ -1,4 +1,7 @@
-import type { MessageKey } from '@/i18n/messages'
+import type { Diagram } from '@/data/diagrams'
+import type { Locale, MessageKey } from '@/i18n/messages'
+
+export type Localized = Record<Locale, string>
 
 export interface NavigationItem {
   labelKey: MessageKey
@@ -8,6 +11,21 @@ export interface NavigationItem {
 export interface EngineeringPrinciple {
   titleKey: MessageKey
   descriptionKey: MessageKey
+}
+
+/** A skills block: the tools plus the practices and decisions behind them. */
+export interface CapabilityBlock {
+  id: string
+  icon: 'architecture' | 'server' | 'gauge' | 'browser' | 'desktop' | 'ai' | 'cloud' | 'shield'
+  accent: 'blue' | 'purple' | 'emerald' | 'amber'
+  /** Grid footprint on large screens. */
+  size: 'wide' | 'tall' | 'normal'
+  title: Localized
+  summary: Localized
+  tools: string[]
+  practices: Localized[]
+  /** Where it was applied (project names). */
+  appliedIn?: string[]
 }
 
 export interface SkillGroup {
@@ -20,10 +38,8 @@ export interface SkillGroup {
 }
 
 export interface ProjectImage {
-  small: string
-  large: string
+  src: ImageMetadata
   altKey: MessageKey
-  type?: string
   mobile?: ProjectImage
 }
 
@@ -34,7 +50,15 @@ export interface Project {
   descriptionKey: MessageKey
   technologies: string[]
   highlightKeys: MessageKey[]
-  image: ProjectImage
+  /** Screenshot, or an interactive diagram for back-end work without a UI to show. */
+  image?: ProjectImage
+  diagram?: { data: Diagram; altKey: MessageKey }
+  /** Headline numbers; `before` renders a before → after comparison. */
+  metrics?: { value: string; before?: string; label: Localized }[]
+  /** Panel background in the horizontal projects scroll. */
+  color: string
+  /** Renders a branded mock around the image instead of a plain screenshot. */
+  showcase?: 'tudo'
   codeUrl?: string
   demoUrl?: string
   linkNoteKey?: MessageKey

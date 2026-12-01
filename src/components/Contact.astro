@@ -1,0 +1,54 @@
+---
+import { ArrowDownToLine, ArrowUpRight } from '@lucide/astro'
+
+import BrandIcon from '@/components/BrandIcon.astro'
+import T from '@/components/T.astro'
+import { profileLinks } from '@/data/navigation'
+import { i18n, t } from '@/i18n'
+---
+
+<footer id="contato" class="contact-section border-t border-border" data-contact>
+  <div class="container-x">
+    <p class="section-label" data-reveal><T k="contact.label" /></p>
+    <h2 class="contact-title mt-5" data-split-words {...i18n('contact.title')}>{t('contact.title')}</h2>
+
+    <ul class="contact-links mt-14">
+      <li data-reveal>
+        <a href={`mailto:${profileLinks.email}`}>
+          <small><T k="contact.email" /></small>
+          <strong>{profileLinks.email}</strong>
+          <ArrowUpRight class="contact-arrow" aria-hidden="true" size={28} stroke-width={1.5} />
+        </a>
+      </li>
+      <li data-reveal>
+        <a href={profileLinks.linkedin} target="_blank" rel="noreferrer">
+          <small><BrandIcon name="linkedin" size={14} /> LinkedIn</small>
+          <strong>cristian-oliveira</strong>
+          <ArrowUpRight class="contact-arrow" aria-hidden="true" size={28} stroke-width={1.5} />
+        </a>
+      </li>
+      <li data-reveal>
+        <a href={profileLinks.github} target="_blank" rel="noreferrer">
+          <small><BrandIcon name="github" size={14} /> GitHub</small>
+          <strong>cristianoliveira30</strong>
+          <ArrowUpRight class="contact-arrow" aria-hidden="true" size={28} stroke-width={1.5} />
+        </a>
+      </li>
+      <li data-reveal>
+        <button type="button" data-cv-open>
+          <small>PDF</small>
+          <strong><T k="contact.cv" /></strong>
+          <ArrowDownToLine class="contact-arrow" aria-hidden="true" size={28} stroke-width={1.5} />
+        </button>
+      </li>
+    </ul>
+
+    <p class="mt-16 border-t border-white/8 py-8 text-xs text-zinc-500"><T k="footer.text" /></p>
+  </div>
+
+  <!-- VLibras looks for these bare attributes; spread so Astro types accept them -->
+  <div {...{ vw: "" }} class="enabled" data-vlibras>
+    <div {...{ "vw-access-button": "" }} class="active"></div>
+    <div {...{ "vw-plugin-wrapper": "" }}><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets'
+
+import Diagram from '@/components/Diagram.astro'
+import { i18nAttr } from '@/i18n'
+import type { Project, ProjectImage } from '@/types/portfolio'
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const { image, diagram } = project
+const isSvg = (img: ProjectImage) => img.src.format === 'svg'
+const Tag = project.demoUrl ? 'a' : 'div'
+const linkAttrs = project.demoUrl
+  ? { href: project.demoUrl, target: '_blank', rel: 'noreferrer', ...i18nAttr('aria-label', 'projects.openDemo', { name: project.titleKey }) }
+  : {}
+---
+
+{diagram ? <Diagram id={project.slug} data={diagram.data} altKey={diagram.altKey} /> : image && (
+<Tag class:list={['project-media', { 'project-media-composite': image.mobile, 'project-media-tudo': project.showcase === 'tudo' }]} data-project-media {...linkAttrs}>
+  {project.showcase === 'tudo' ? (
+    <>
+      <div class="tudo-photo" data-parallax>
+        <Picture src={image.src} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 1024, 1440]} sizes="(min-width: 1024px) 40vw, 80vw" loading="lazy" decoding="async" {...i18nAttr('alt', image.altKey)} />
+      </div>
+      <span class="tudo-slash" aria-hidden="true"></span>
+      <span class="tudo-slash" aria-hidden="true"></span>
+      <span class="tudo-slash tudo-slash-accent" aria-hidden="true"></span>
+      <div class="tudo-copy" aria-hidden="true">
+        <span class="tudo-mark"><b>TUDO</b><i></i><small>CONVENIÊNCIA</small></span>
+        <strong>Qualidade<br /><em>é TUDO.</em></strong>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="project-desktop-preview" data-parallax>
+        {isSvg(image)
+          ? <img src={image.src.src} width={image.src.width} height={image.src.height} loading="lazy" decoding="async" {...i18nAttr('alt', image.altKey)} />
+          : <Picture src={image.src} formats={['avif', 'webp']} fallbackFormat="webp" widths={[768, 1280]} sizes="(min-width: 1024px) 56vw, 100vw" loading="lazy" decoding="async" {...i18nAttr('alt', image.altKey)} />}
+      </div>
+      {image.mobile && (
+        <div class="project-mobile-preview">
+          <Picture src={image.mobile.src} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 384]} sizes="(min-width: 640px) 180px, 28vw" loading="lazy" decoding="async" {...i18nAttr('alt', image.mobile.altKey)} />
+        </div>
+      )}
+    </>
+  )}
+</Tag>
+)}

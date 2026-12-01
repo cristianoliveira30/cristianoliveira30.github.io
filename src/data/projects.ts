@@ -1,58 +1,75 @@
-import apexFinanceLarge from '@/assets/images/projects/apex-finance-1280.webp'
-import apexFinanceSmall from '@/assets/images/projects/apex-finance-768.webp'
-import apexFinanceMobileLarge from '@/assets/images/projects/apex-finance-mobile-384.webp'
-import apexFinanceMobileSmall from '@/assets/images/projects/apex-finance-mobile-320.webp'
-import ecommerceLarge from '@/assets/images/projects/ecomerce-1280.webp'
-import ecommerceSmall from '@/assets/images/projects/ecomerce-768.webp'
-import microempresasLarge from '@/assets/images/projects/microempresas-1280.webp'
-import microempresasSmall from '@/assets/images/projects/microempresas-768.webp'
-import parishFlow from '@/assets/images/projects/parish-flow.svg'
-import pereArchitecture from '@/assets/images/projects/pere-architecture.svg'
-import platformArchitecture from '@/assets/images/projects/platform-architecture.svg'
+import apexFinance from '@/assets/images/projects/apex-finance-1280.webp'
+import apexFinanceMobile from '@/assets/images/projects/apex-finance-mobile-384.webp'
+import ecommerce from '@/assets/images/projects/ecomerce-1280.webp'
+import microempresas from '@/assets/images/projects/microempresas-1280.webp'
+import tudoHero from '@/assets/images/projects/tudo-hero.png'
+import { parishDiagram, pereDiagram, platformDiagram, tudoCoreDiagram } from '@/data/diagrams'
 import type { Project } from '@/types/portfolio'
 
 export const projects: Project[] = [
   {
+    slug: 'tudo-core',
+    color: '#0d1a12',
+    titleKey: 'project.core.title',
+    descriptionKey: 'project.core.description',
+    technologies: ['PHP 7.3 → 8.3', 'Laravel 12', 'PostgreSQL', 'Reverb', 'Node worker', 'Pest', 'Docker', 'GitHub Actions'],
+    highlightKeys: ['project.core.highlight1', 'project.core.highlight2'],
+    diagram: { data: tudoCoreDiagram, altKey: 'project.core.alt' },
+    metrics: [
+      { before: '5+ min', value: '~7 s', label: { pt: 'Carga do dashboard principal', en: 'Main dashboard load', de: 'Ladezeit Haupt-Dashboard' } },
+      { value: '~750', label: { pt: 'Casos de teste no CI', en: 'Test cases in CI', de: 'Testfälle in der CI' } },
+      { before: '325k', value: '49k', label: { pt: 'Linhas PHP (legado → nova app)', en: 'PHP lines (legacy → new app)', de: 'PHP-Zeilen (Alt → neu)' } },
+      { value: '1.000+', label: { pt: 'Commits em 12 meses', en: 'Commits in 12 months', de: 'Commits in 12 Monaten' } },
+    ],
+    linkNoteKey: 'projects.client',
+  },
+  {
+    slug: 'tudo-conveniencias',
+    color: '#1c0f0d',
+    titleKey: 'project.tudo.title',
+    descriptionKey: 'project.tudo.description',
+    technologies: ['Astro', 'TypeScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Docker'],
+    highlightKeys: ['project.tudo.highlight1', 'project.tudo.highlight2'],
+    image: { src: tudoHero, altKey: 'project.tudo.alt' },
+    metrics: [
+      { value: '15', label: { pt: 'Lojas na vitrine com rota no Maps', en: 'Stores in the showcase with Maps directions', de: 'Filialen mit Maps-Route' } },
+      { value: '5', label: { pt: 'Cenas fixadas no scroll', en: 'Scroll-pinned scenes', de: 'Beim Scrollen fixierte Szenen' } },
+    ],
+    showcase: 'tudo',
+    linkNoteKey: 'projects.client',
+  },
+  {
     slug: 'pere',
+    color: '#0c1426',
     titleKey: 'project.pere.title',
     descriptionKey: 'project.pere.description',
     technologies: ['Python', 'FastAPI', 'Ollama', 'Whisper', 'Qdrant', 'Flutter', 'Terraform'],
     highlightKeys: ['project.pere.highlight1', 'project.pere.highlight2'],
-    image: {
-      small: pereArchitecture,
-      large: pereArchitecture,
-      type: 'image/svg+xml',
-      altKey: 'project.pere.alt',
-    },
+    diagram: { data: pereDiagram, altKey: 'project.pere.alt' },
     linkNoteKey: 'projects.private',
   },
   {
     slug: 'dashboard-platform',
+    color: '#0b1a16',
     titleKey: 'project.platform.title',
     descriptionKey: 'project.platform.description',
     technologies: ['Laravel', 'PostgreSQL', 'JavaScript', 'Node.js', 'Playwright', 'Reverb', 'Docker', 'GitHub Actions'],
     highlightKeys: ['project.platform.highlight1', 'project.platform.highlight2'],
-    image: {
-      small: platformArchitecture,
-      large: platformArchitecture,
-      type: 'image/svg+xml',
-      altKey: 'project.platform.alt',
-    },
+    diagram: { data: platformDiagram, altKey: 'project.platform.alt' },
     linkNoteKey: 'projects.client',
   },
   {
     slug: 'apex-finance',
+    color: '#160f26',
     titleKey: 'project.finance.title',
     descriptionKey: 'project.finance.description',
     technologies: ['Laravel', 'Vue 3', 'TypeScript', 'MySQL', 'FastAPI', 'Flutter', 'Docker', 'GitHub Actions'],
     highlightKeys: ['project.finance.highlight1', 'project.finance.highlight2'],
     image: {
-      small: apexFinanceSmall,
-      large: apexFinanceLarge,
+      src: apexFinance,
       altKey: 'project.finance.desktopAlt',
       mobile: {
-        small: apexFinanceMobileSmall,
-        large: apexFinanceMobileLarge,
+        src: apexFinanceMobile,
         altKey: 'project.finance.mobileAlt',
       },
     },
@@ -60,40 +77,37 @@ export const projects: Project[] = [
   },
   {
     slug: 'parish-portal',
+    color: '#0f1720',
     titleKey: 'project.parish.title',
     descriptionKey: 'project.parish.description',
     technologies: ['Laravel 12', 'Tailwind CSS', 'MySQL', 'Reverb', 'Web Push', 'Pest', 'Docker'],
     highlightKeys: ['project.parish.highlight1', 'project.parish.highlight2'],
-    image: {
-      small: parishFlow,
-      large: parishFlow,
-      type: 'image/svg+xml',
-      altKey: 'project.parish.alt',
-    },
+    diagram: { data: parishDiagram, altKey: 'project.parish.alt' },
+    metrics: [{ value: '85', label: { pt: 'Testes Pest, incluindo criptografia', en: 'Pest tests, including encryption', de: 'Pest-Tests inkl. Verschlüsselung' } }],
     codeUrl: 'https://github.com/cristianoliveira30/ProjJuventudeParoquial',
   },
   {
     slug: 'financas-pessoais',
+    color: '#0a1a20',
     titleKey: 'project.micro.title',
     descriptionKey: 'project.micro.description',
     technologies: ['JetStream', 'Laravel', 'Vue.js', 'Tailwind', 'AgGrid.js + AgChart.js'],
     highlightKeys: ['project.micro.highlight1', 'project.micro.highlight2'],
     image: {
-      small: microempresasSmall,
-      large: microempresasLarge,
+      src: microempresas,
       altKey: 'project.micro.alt',
     },
     codeUrl: 'https://github.com/cristianoliveira30/Microempresas',
   },
   {
     slug: 'ecommerce-dropbrasil',
+    color: '#1f0c15',
     titleKey: 'project.ecommerce.title',
     descriptionKey: 'project.ecommerce.description',
     technologies: ['PHP', 'MVC', 'MySQL', 'PDO', 'Bootstrap'],
     highlightKeys: ['project.ecommerce.highlight1', 'project.ecommerce.highlight2'],
     image: {
-      small: ecommerceSmall,
-      large: ecommerceLarge,
+      src: ecommerce,
       altKey: 'project.ecommerce.alt',
     },
     codeUrl: 'https://github.com/cristianoliveira30/ecomerce',

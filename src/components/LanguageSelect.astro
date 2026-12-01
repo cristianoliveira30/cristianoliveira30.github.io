@@ -1,0 +1,15 @@
+---
+import { Languages } from '@lucide/astro'
+
+import { DEFAULT_LOCALE, i18nAttr, t } from '@/i18n'
+---
+
+<label class="language-control">
+  <Languages aria-hidden="true" size={16} />
+  <span class="sr-only" data-i18n="language.select">{t('language.select')}</span>
+  <select data-language-select {...i18nAttr('aria-label', 'language.select')}>
+    <option value="pt" selected={DEFAULT_LOCALE === 'pt'}>PT</option>
+    <option value="en" selected={DEFAULT_LOCALE === 'en'}>EN</option>
+    <option value="de" selected={DEFAULT_LOCALE === 'de'}>DE</option>
+  </select>
+</label>

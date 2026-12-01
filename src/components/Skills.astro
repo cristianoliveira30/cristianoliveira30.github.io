@@ -1,0 +1,55 @@
+---
+import { BrainCircuit, Check, Cloud, Gauge, Layers, MonitorSmartphone, PanelsTopLeft, Server, ShieldCheck } from '@lucide/astro'
+
+import L from '@/components/L.astro'
+import SectionHeading from '@/components/SectionHeading.astro'
+import T from '@/components/T.astro'
+import { capabilities } from '@/data/capabilities'
+import { i18nAttr } from '@/i18n'
+
+const icons = { architecture: Layers, server: Server, gauge: Gauge, browser: PanelsTopLeft, desktop: MonitorSmartphone, ai: BrainCircuit, cloud: Cloud, shield: ShieldCheck }
+const accents = { blue: '#60a5fa', purple: '#a78bfa', emerald: '#34d399', amber: '#fbbf24' }
+---
+
+<section id="skills" class="section-shell border-t border-white/5" aria-labelledby="skills-title">
+  <div class="container-x">
+    <SectionHeading id="skills-title" title="skills.title" description="skills.description" />
+
+    <ul class="capability-grid mt-14">
+      {capabilities.map((block) => {
+        const Icon = icons[block.icon]
+        return (
+          <li class={`capability capability-${block.size}`} style={`--accent:${accents[block.accent]}`} data-capability>
+            <div class="capability-head">
+              <span class="capability-icon"><Icon aria-hidden="true" size={26} stroke-width={1.5} /></span>
+              <div>
+                <h3 class="text-xl font-semibold text-white sm:text-2xl"><L {...block.title} /></h3>
+                <p class="mt-2 text-sm leading-6 text-muted"><L {...block.summary} /></p>
+              </div>
+            </div>
+
+            <ul class="capability-tools" {...i18nAttr('aria-label', 'skills.technologies', { name: 'skills.title' })}>
+              {block.tools.map((tool) => <li>{tool}</li>)}
+            </ul>
+
+            <ul class="capability-practices">
+              {block.practices.map((practice) => (
+                <li>
+                  <Check aria-hidden="true" size={16} />
+                  <L {...practice} />
+                </li>
+              ))}
+            </ul>
+
+            {block.appliedIn && (
+              <p class="capability-proof">
+                <T k="skills.appliedIn" />
+                {block.appliedIn.map((name) => <span>{name}</span>)}
+              </p>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</section>

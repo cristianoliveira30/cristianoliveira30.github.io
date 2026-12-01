@@ -1,0 +1,43 @@
+---
+import { i18nAttr } from '@/i18n'
+
+const lines = [
+  [['export const ', 'blue'], ['profile', 'base'], [' = {', 'base']],
+  [["  name: 'Cristian Oliveira',", 'green']],
+  [["  role: 'Full Stack Developer',", 'green']],
+  [['  focus: [', 'base']],
+  [["    'cleanArchitecture',", 'green']],
+  [["    'performance',", 'green']],
+  [["    'accessibility',", 'green']],
+  [['  ],', 'base']],
+  [['  stack: {', 'base']],
+  [["    backend: 'Laravel',", 'green']],
+  [["    frontend: 'Vue 3 · Astro',", 'green']],
+  [["    mobile: 'Flutter',", 'green']],
+  [["    database: 'PostgreSQL',", 'green']],
+  [["    infrastructure: 'Docker',", 'green']],
+  [["    ai: 'local-first',", 'green']],
+  [['  },', 'base']],
+  [['} as const', 'blue']],
+] as const
+
+const tone = { blue: 'text-blue-400', green: 'text-emerald-400', base: 'text-zinc-300' } as const
+---
+
+<div class="code-panel" data-code-panel {...i18nAttr('aria-label', 'code.aria')}>
+  <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
+    <div class="flex items-center gap-3">
+      <span class="flex size-7 items-center justify-center rounded-md bg-blue-500 text-xs font-bold text-white">TS</span>
+      <span class="font-mono text-xs text-muted sm:text-sm">engineering/profile.ts</span>
+    </div>
+    <span class="code-dot size-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+  </div>
+  <ol class="overflow-x-auto px-4 py-5 font-mono text-[0.72rem] leading-6 sm:px-6 sm:text-sm sm:leading-7">
+    {lines.map((line, index) => (
+      <li class="code-line flex min-w-max">
+        <span class="mr-5 w-5 select-none text-right text-zinc-600" aria-hidden="true">{index + 1}</span>
+        <code>{line.map(([text, color]) => <span class={tone[color]}>{text}</span>)}</code>
+      </li>
+    ))}
+  </ol>
+</div>

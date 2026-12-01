@@ -1,0 +1,12 @@
+---
+import { i18n, t, type MessageKey, type MessageVars } from '@/i18n'
+
+interface Props {
+  k: MessageKey
+  vars?: MessageVars
+}
+
+const { k, vars } = Astro.props
+---
+
+<span {...i18n(k, vars)}>{t(k, vars)}</span>

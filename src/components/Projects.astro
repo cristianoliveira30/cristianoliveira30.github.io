@@ -1,0 +1,88 @@
+---
+import { ArrowRight, ArrowUpRight, Check, CodeXml, ExternalLink, Lock } from '@lucide/astro'
+
+import ProjectMedia from '@/components/ProjectMedia.astro'
+import L from '@/components/L.astro'
+import T from '@/components/T.astro'
+import { projects } from '@/data/projects'
+import { i18nAttr } from '@/i18n'
+---
+
+<section id="projetos" class="projects" aria-labelledby="projects-title" data-projects>
+  <div class="projects-track" data-projects-track>
+    <div class="project-panel project-intro">
+      <div class="project-intro-inner">
+        <p class="section-label"><T k="nav.projects" /></p>
+        <h2 id="projects-title" class="projects-title"><T k="projects.title" /></h2>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-muted"><T k="projects.description" /></p>
+        <p class="projects-hint" aria-hidden="true"><T k="projects.scroll" /> <ArrowRight size={18} /></p>
+        <span class="projects-total" aria-hidden="true">{String(projects.length).padStart(2, '0')}</span>
+      </div>
+    </div>
+
+      {projects.map((project, index) => (
+        <article class="project-panel" style={`--panel:${project.color}`} data-project>
+         <div class="project-panel-inner">
+          <div class="project-copy" data-project-copy>
+            <p class="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl"><T k={project.titleKey} /></h3>
+            <p class="mt-4 text-base leading-7 text-muted"><T k={project.descriptionKey} /></p>
+
+            {project.metrics && (
+              <dl class="project-metrics">
+                {project.metrics.map((metric) => (
+                  <div>
+                    <dt><L {...metric.label} /></dt>
+                    <dd>
+                      {metric.before && <><s>{metric.before}</s><span class="metric-arrow" aria-hidden="true">→</span></>}
+                      <strong>{metric.value}</strong>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            <ul class="mt-6 flex flex-wrap gap-2" {...i18nAttr('aria-label', 'projects.technologies', { name: project.titleKey })}>
+              {project.technologies.map((technology) => <li class="tech-chip">{technology}</li>)}
+            </ul>
+
+            <ul class="mt-6 space-y-2" {...i18nAttr('aria-label', 'projects.highlights')}>
+              {project.highlightKeys.map((key) => (
+                <li class="flex gap-2 text-sm text-zinc-300">
+                  <Check class="mt-0.5 shrink-0 text-emerald-400" aria-hidden="true" size={16} />
+                  <T k={key} />
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              {project.codeUrl && (
+                <a class="project-action" href={project.codeUrl} target="_blank" rel="noreferrer">
+                  <CodeXml aria-hidden="true" size={17} />
+                  <T k="projects.code" />
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              )}
+              {project.demoUrl && (
+                <a class="project-action" href={project.demoUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink aria-hidden="true" size={16} />
+                  <T k="projects.demo" />
+                </a>
+              )}
+              {!project.codeUrl && !project.demoUrl && project.linkNoteKey && (
+                <span class="project-status">
+                  <Lock aria-hidden="true" size={16} />
+                  <T k={project.linkNoteKey} />
+                </span>
+              )}
+            </div>
+          </div>
+          <div class="project-visual" data-project-visual>
+            <ProjectMedia project={project} />
+          </div>
+         </div>
+        </article>
+      ))}
+  </div>
+  <div class="projects-progress" aria-hidden="true"><span data-projects-bar></span></div>
+</section>

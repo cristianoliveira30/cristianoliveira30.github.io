@@ -1,0 +1,39 @@
+---
+import { Braces, Gauge, ShieldCheck } from '@lucide/astro'
+
+import T from '@/components/T.astro'
+import { engineeringPrinciples } from '@/data/about'
+import { i18n, i18nAttr, t } from '@/i18n'
+
+const icons = [Braces, Gauge, ShieldCheck]
+---
+
+<section id="sobre" class="section-shell" aria-labelledby="about-title" data-about>
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div>
+        <p class="section-label" data-reveal><T k="about.label" /></p>
+        <h2 id="about-title" class="section-statement mt-5" data-split-words {...i18n('about.title')}>{t('about.title')}</h2>
+      </div>
+      <div class="space-y-6 self-end text-base leading-8 text-muted sm:text-lg" data-reveal>
+        <p><T k="about.body1" /></p>
+        <p><T k="about.body2" /></p>
+      </div>
+    </div>
+
+    <ul class="mt-16 grid border-y border-border lg:grid-cols-3" {...i18nAttr('aria-label', 'about.principles')}>
+      {engineeringPrinciples.map((principle, index) => {
+        const Icon = icons[index]
+        return (
+          <li class="principle-item" data-reveal>
+            <Icon class="principle-icon shrink-0 text-blue-400" aria-hidden="true" size={28} stroke-width={1.5} />
+            <div>
+              <h3 class="font-semibold text-white"><T k={principle.titleKey} /></h3>
+              <p class="mt-2 text-sm leading-6 text-muted"><T k={principle.descriptionKey} /></p>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</section>

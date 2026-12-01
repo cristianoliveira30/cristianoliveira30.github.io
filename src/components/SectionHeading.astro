@@ -1,0 +1,17 @@
+---
+import T from '@/components/T.astro'
+import type { MessageKey } from '@/i18n'
+
+interface Props {
+  id: string
+  title: MessageKey
+  description?: MessageKey
+}
+
+const { id, title, description } = Astro.props
+---
+
+<header data-reveal>
+  <h2 id={id} class="section-title"><T k={title} /></h2>
+  {description && <p class="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg"><T k={description} /></p>}
+</header>

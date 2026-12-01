@@ -1,0 +1,10 @@
+---
+// Inline text in the three site languages, for content that lives in data files rather than messages.ts.
+import { DEFAULT_LOCALE, type Locale } from '@/i18n'
+
+type Props = Record<Locale, string>
+
+const text = Astro.props
+---
+
+<span data-tr-pt={text.pt} data-tr-en={text.en} data-tr-de={text.de}>{text[DEFAULT_LOCALE]}</span>
