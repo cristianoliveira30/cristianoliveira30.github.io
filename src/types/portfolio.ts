@@ -57,6 +57,8 @@ export interface Project {
   metrics?: { value: string; before?: string; label: Localized }[]
   /** Panel background in the horizontal projects scroll. */
   color: string
+  /** Highlight colour for numbers, chips and decorations on that panel. */
+  accent: string
   /** Renders a branded mock around the image instead of a plain screenshot. */
   showcase?: 'tudo'
   codeUrl?: string

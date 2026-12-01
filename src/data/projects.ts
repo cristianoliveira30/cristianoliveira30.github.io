@@ -9,7 +9,8 @@ import type { Project } from '@/types/portfolio'
 export const projects: Project[] = [
   {
     slug: 'tudo-core',
-    color: '#0d1a12',
+    color: '#064e3b',
+    accent: '#34d399',
     titleKey: 'project.core.title',
     descriptionKey: 'project.core.description',
     technologies: ['PHP 7.3 → 8.3', 'Laravel 12', 'PostgreSQL', 'Reverb', 'Node worker', 'Pest', 'Docker', 'GitHub Actions'],
@@ -25,7 +26,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'tudo-conveniencias',
-    color: '#1c0f0d',
+    color: '#7f1d1d',
+    accent: '#f8c52b',
     titleKey: 'project.tudo.title',
     descriptionKey: 'project.tudo.description',
     technologies: ['Astro', 'TypeScript', 'GSAP', 'ScrollTrigger', 'Lenis', 'Docker'],
@@ -40,7 +42,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'pere',
-    color: '#0c1426',
+    color: '#1e1b4b',
+    accent: '#818cf8',
     titleKey: 'project.pere.title',
     descriptionKey: 'project.pere.description',
     technologies: ['Python', 'FastAPI', 'Ollama', 'Whisper', 'Qdrant', 'Flutter', 'Terraform'],
@@ -50,7 +53,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'dashboard-platform',
-    color: '#0b1a16',
+    color: '#134e4a',
+    accent: '#2dd4bf',
     titleKey: 'project.platform.title',
     descriptionKey: 'project.platform.description',
     technologies: ['Laravel', 'PostgreSQL', 'JavaScript', 'Node.js', 'Playwright', 'Reverb', 'Docker', 'GitHub Actions'],
@@ -60,7 +64,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'apex-finance',
-    color: '#160f26',
+    color: '#3b0764',
+    accent: '#c084fc',
     titleKey: 'project.finance.title',
     descriptionKey: 'project.finance.description',
     technologies: ['Laravel', 'Vue 3', 'TypeScript', 'MySQL', 'FastAPI', 'Flutter', 'Docker', 'GitHub Actions'],
@@ -77,7 +82,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'parish-portal',
-    color: '#0f1720',
+    color: '#0c4a6e',
+    accent: '#38bdf8',
     titleKey: 'project.parish.title',
     descriptionKey: 'project.parish.description',
     technologies: ['Laravel 12', 'Tailwind CSS', 'MySQL', 'Reverb', 'Web Push', 'Pest', 'Docker'],
@@ -88,7 +94,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'financas-pessoais',
-    color: '#0a1a20',
+    color: '#500724',
+    accent: '#f472b6',
     titleKey: 'project.micro.title',
     descriptionKey: 'project.micro.description',
     technologies: ['JetStream', 'Laravel', 'Vue.js', 'Tailwind', 'AgGrid.js + AgChart.js'],
@@ -101,7 +108,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'ecommerce-dropbrasil',
-    color: '#1f0c15',
+    color: '#172554',
+    accent: '#60a5fa',
     titleKey: 'project.ecommerce.title',
     descriptionKey: 'project.ecommerce.description',
     technologies: ['PHP', 'MVC', 'MySQL', 'PDO', 'Bootstrap'],

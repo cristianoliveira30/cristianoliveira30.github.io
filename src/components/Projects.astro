@@ -21,7 +21,10 @@ import { i18nAttr } from '@/i18n'
     </div>
 
       {projects.map((project, index) => (
-        <article class="project-panel" style={`--panel:${project.color}`} data-project>
+        <article class="project-panel" style={`--panel:${project.color};--accent:${project.accent}`} data-project>
+         <span class="panel-orb" aria-hidden="true" data-orb></span>
+         <span class="panel-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+         <span class="panel-rings" aria-hidden="true"></span>
          <div class="project-panel-inner">
           <div class="project-copy" data-project-copy>
             <p class="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>

@@ -203,6 +203,9 @@ if (!reduceMotion) {
     gsap.utils.toArray<HTMLElement>('[data-project]').forEach((panel) => {
       const trigger = { trigger: panel, containerAnimation: scroll, start: 'left 90%', end: 'left 25%', scrub: true }
       gsap.fromTo(panel.querySelector('[data-project-copy]'), { x: 140, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: trigger })
+      // decorations drift at different speeds than the content for depth
+      gsap.fromTo(panel.querySelector('[data-orb]'), { xPercent: 60 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: scroll, start: 'left right', end: 'right left', scrub: true } })
+      gsap.fromTo(panel.querySelector('.panel-number'), { xPercent: 40 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: scroll, start: 'left right', end: 'right left', scrub: true } })
       gsap.fromTo(panel.querySelector('[data-project-visual]'), { xPercent: 30, scale: 0.86, rotateY: -14 }, { xPercent: 0, scale: 1, rotateY: 0, ease: 'none', scrollTrigger: { ...trigger } })
     })
     return () => section.classList.remove('is-horizontal')
