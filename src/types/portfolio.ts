@@ -63,6 +63,8 @@ export interface Project {
   showcase?: 'tudo'
   codeUrl?: string
   demoUrl?: string
+  /** Extra live links (a project that runs several sites). */
+  links?: { label: string; url: string }[]
   linkNoteKey?: MessageKey
 }
 

@@ -72,7 +72,13 @@ import { i18nAttr } from '@/i18n'
                   <T k="projects.demo" />
                 </a>
               )}
-              {!project.codeUrl && !project.demoUrl && project.linkNoteKey && (
+              {project.links?.map((link) => (
+                <a class="project-action" href={link.url} target="_blank" rel="noreferrer">
+                  <ExternalLink aria-hidden="true" size={16} />
+                  {link.label}
+                </a>
+              ))}
+              {!project.codeUrl && !project.demoUrl && !project.links && project.linkNoteKey && (
                 <span class="project-status">
                   <Lock aria-hidden="true" size={16} />
                   <T k={project.linkNoteKey} />

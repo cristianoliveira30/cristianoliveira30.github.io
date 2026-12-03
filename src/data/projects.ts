@@ -3,7 +3,7 @@ import apexFinanceMobile from '@/assets/images/projects/apex-finance-mobile-384.
 import ecommerce from '@/assets/images/projects/ecomerce-1280.webp'
 import microempresas from '@/assets/images/projects/microempresas-1280.webp'
 import tudoHero from '@/assets/images/projects/tudo-hero.png'
-import { parishDiagram, pereDiagram, platformDiagram, tudoCoreDiagram } from '@/data/diagrams'
+import { homelabDiagram, parishDiagram, pereDiagram, platformDiagram, tudoCoreDiagram } from '@/data/diagrams'
 import type { Project } from '@/types/portfolio'
 
 export const projects: Project[] = [
@@ -51,6 +51,27 @@ export const projects: Project[] = [
     highlightKeys: ['project.pere.highlight1', 'project.pere.highlight2'],
     diagram: { data: pereDiagram, altKey: 'project.pere.alt' },
     linkNoteKey: 'projects.private',
+  },
+  {
+    slug: 'phone-homelab',
+    color: '#431407',
+    accent: '#fb923c',
+    titleKey: 'project.homelab.title',
+    descriptionKey: 'project.homelab.description',
+    technologies: ['Termux', 'Caddy', 'Cloudflare Tunnel', 'Tailscale', 'Prometheus', 'Grafana', 'Terraform', 'Python', 'Docker'],
+    highlightKeys: ['project.homelab.highlight1', 'project.homelab.highlight2'],
+    diagram: { data: homelabDiagram, altKey: 'project.homelab.alt' },
+    metrics: [
+      { value: '3', label: { pt: 'Sites em um Android antigo (3,8 GB de RAM)', en: 'Sites on an old Android phone (3.8 GB RAM)', de: 'Seiten auf einem alten Android-Handy (3,8 GB RAM)' } },
+      { value: '35 s', label: { pt: 'Para o banco voltar sozinho após ser derrubado de propósito', en: 'For the database to recover on its own after being killed on purpose', de: 'Bis die Datenbank nach absichtlichem Abschuss selbst zurückkehrt' } },
+      { value: '10', label: { pt: 'Alertas por e-mail definidos com Terraform', en: 'Email alerts defined with Terraform', de: 'Mit Terraform definierte E-Mail-Alarme' } },
+      { value: '0', label: { pt: 'Falhas num deploy consultado a cada segundo', en: 'Failures during a deploy polled every second', de: 'Fehler bei einem sekündlich abgefragten Deployment' } },
+    ],
+    links: [
+      { label: 'Portal paroquial', url: 'https://paroquiasaodomingos.sistemasapex.com.br/' },
+      { label: 'Apex Finance', url: 'https://financeiro.sistemasapex.com.br/' },
+      { label: 'Ajuda Belém', url: 'https://ajuda-belem.sistemasapex.com.br/' },
+    ],
   },
   {
     slug: 'dashboard-platform',

@@ -84,6 +84,55 @@ export const pereDiagram: Diagram = {
   ]),
 }
 
+export const homelabDiagram: Diagram = {
+  height: 540,
+  footer: 'Termux · Cloudflare Tunnel · Tailscale · Prometheus + Grafana + Terraform · backups diários · deploy com dry-run',
+  nodes: shiftNodes([
+    { id: 'tunnel', x: 60, y: 150, w: 280, h: 100, tone: 'blue', title: 'Cloudflare Tunnel', sub: ['conexão de saída', 'sem porta aberta'], info: {
+      pt: 'Liga o domínio ao celular por uma conexão de saída: nada é aberto no roteador.',
+      en: 'Connects the domain to the phone through an outbound connection: nothing is opened on the router.',
+      de: 'Verbindet die Domain über eine ausgehende Verbindung mit dem Handy: am Router wird nichts geöffnet.' } },
+    { id: 'vpn', x: 60, y: 330, w: 280, h: 110, tone: 'blue', title: 'Tailscale', sub: ['VPN privada', 'SSH e Grafana fora de casa'], info: {
+      pt: 'Acesso administrativo de qualquer lugar. O Grafana só abre por essa VPN (tailscale serve).',
+      en: 'Administrative access from anywhere. Grafana is only reachable through this VPN (tailscale serve).',
+      de: 'Administrativer Zugriff von überall. Grafana ist nur über dieses VPN erreichbar (tailscale serve).' } },
+    { id: 'caddy', x: 470, y: 150, w: 310, h: 100, tone: 'blue', title: 'Caddy', sub: ['só em 127.0.0.1', 'log de acesso · banimento de IPs'], info: {
+      pt: 'Proxy reverso que escuta só em loopback (o Android derruba sockets presos ao IP da VPN) e bloqueia IPs banidos.',
+      en: 'Reverse proxy listening on loopback only (Android destroys sockets bound to the VPN address) and blocking banned IPs.',
+      de: 'Reverse Proxy nur auf Loopback (Android zerstört an die VPN-Adresse gebundene Sockets), sperrt gebannte IPs.' } },
+    { id: 'sites', x: 470, y: 330, w: 310, h: 110, tone: 'blue', title: '3 sites no celular', sub: ['2 Laravel (um com Reverb) · 1 Nuxt', 'MariaDB · PostgreSQL'], info: {
+      pt: 'Dois sites Laravel (um com Vue e WebSocket em tempo real) e um Nuxt, com php-fpm, Node e dois bancos, em 3,8 GB de RAM.',
+      en: 'Two Laravel sites (one with Vue and real-time WebSocket) and one Nuxt site, with php-fpm, Node and two databases, in 3.8 GB of RAM.',
+      de: 'Zwei Laravel-Seiten (eine mit Vue und Echtzeit-WebSocket) und eine Nuxt-Seite, mit php-fpm, Node und zwei Datenbanken in 3,8 GB RAM.' } },
+    { id: 'guards', x: 470, y: 510, w: 310, h: 110, tone: 'emerald', title: 'Vigias no celular', sub: ['reinício automático · backups', 'guarda de IPs · alertas de reserva'], info: {
+      pt: 'Reiniciam banco e php-fpm se caírem (voltaram em 35 s num teste real), fazem backup diário e baniem IPs abusivos.',
+      en: 'Restart the database and php-fpm if they fail (back in 35 s in a real test), run daily backups and ban abusive IPs.',
+      de: 'Starten Datenbank und php-fpm bei Ausfall neu (im echten Test nach 35 s wieder da), sichern täglich und sperren missbräuchliche IPs.' } },
+    { id: 'exporter', x: 900, y: 150, w: 320, h: 100, tone: 'purple', title: 'Exporter em Python', sub: ['só biblioteca padrão', 'RAM · bateria · disco · serviços'], info: {
+      pt: 'Entrega ao Prometheus as métricas do aparelho, do Caddy e do túnel.',
+      en: 'Feeds the phone, Caddy and tunnel metrics to Prometheus.',
+      de: 'Liefert die Metriken von Handy, Caddy und Tunnel an Prometheus.' } },
+    { id: 'grafana', x: 900, y: 330, w: 320, h: 110, tone: 'purple', title: 'Prometheus + Grafana', sub: ['Docker no PC · blackbox', 'painel e alertas via Terraform'], info: {
+      pt: 'O blackbox acessa os sites como um visitante, então o monitor não depende do que ele monitora. Painel e alertas são código.',
+      en: 'The blackbox probe visits the sites like a visitor, so the monitor does not depend on what it monitors. Dashboard and alerts are code.',
+      de: 'Die Blackbox-Sonde ruft die Seiten wie ein Besucher auf, der Monitor hängt also nicht vom Überwachten ab. Dashboard und Alarme sind Code.' } },
+    { id: 'mail', x: 900, y: 510, w: 320, h: 110, tone: 'emerald', title: 'Alertas por e-mail', sub: ['10 regras', 'RAM · bateria · site fora · 5xx'], info: {
+      pt: 'Dez alertas: RAM, swap, bateria, disco, serviço fora, site fora, erros 5xx, latência, backup atrasado e celular mudo.',
+      en: 'Ten alerts: RAM, swap, battery, disk, service down, site down, 5xx errors, latency, late backup and silent phone.',
+      de: 'Zehn Alarme: RAM, Swap, Akku, Festplatte, Dienst aus, Seite aus, 5xx-Fehler, Latenz, verspätetes Backup und stummes Handy.' } },
+  ]),
+  edges: shiftEdges([
+    { from: 'tunnel', to: 'caddy', d: [340, 200, 470, 200], label: 'loopback' },
+    { from: 'caddy', to: 'sites', d: [625, 250, 625, 330] },
+    { from: 'guards', to: 'sites', d: [625, 510, 625, 440], label: 'reinicia', dashed: true },
+    { from: 'vpn', to: 'sites', d: [340, 385, 470, 385], label: 'SSH · deploy' },
+    { from: 'caddy', to: 'exporter', d: [780, 200, 900, 200], label: 'métricas' },
+    { from: 'exporter', to: 'grafana', d: [1060, 250, 1060, 330], label: 'scrape' },
+    { from: 'grafana', to: 'mail', d: [1060, 440, 1060, 510] },
+    { from: 'guards', to: 'mail', d: [780, 565, 900, 565], label: 'se o PC cair', dashed: true },
+  ]),
+}
+
 export const platformDiagram: Diagram = {
   height: 560,
   footer: 'CI/CD · GitHub Actions · Docker images · automated deploys',
