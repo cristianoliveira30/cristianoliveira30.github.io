@@ -21,8 +21,10 @@ const HEADER_OFFSET = -80
 
 /* ---------- smooth scroll ---------- */
 
-// Native scrolling when the visitor asked for less motion.
-const lenis = reduceMotion ? null : new Lenis({ autoRaf: false, lerp: 0.085, anchors: { offset: HEADER_OFFSET } })
+// Native scrolling when the visitor asked for less motion, and on touch screens (the phone's own inertia is better than any
+// smoothing we add, and the extra per-frame work costs battery).
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+const lenis = reduceMotion || !finePointer ? null : new Lenis({ autoRaf: false, lerp: 0.085, anchors: { offset: HEADER_OFFSET } })
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis.raf(time * 1000))
@@ -30,11 +32,15 @@ if (lenis) {
 }
 
 let scrollFrame = 0
+// Written straight to the bar: a custom property on <html> would invalidate the style of the whole page on every scroll frame.
+const progressBar = document.querySelector<HTMLElement>('.scroll-progress')
+let scrolled = false
 const updateScrollState = () => {
   scrollFrame = 0
   const max = root.scrollHeight - window.innerHeight
-  root.style.setProperty('--scroll-progress', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0')
-  root.toggleAttribute('data-scrolled', window.scrollY > 24)
+  if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0'})`
+  const nowScrolled = window.scrollY > 24
+  if (nowScrolled !== scrolled) { scrolled = nowScrolled; root.toggleAttribute('data-scrolled', scrolled) }
 }
 window.addEventListener('scroll', () => { scrollFrame ||= requestAnimationFrame(updateScrollState) }, { passive: true })
 updateScrollState()
@@ -329,6 +335,10 @@ const drawObserver = new IntersectionObserver((entries) => entries.forEach((entr
 }), { threshold: 0.3 })
 document.querySelectorAll('[data-diagram]').forEach((figure) => drawObserver.observe(figure))
 
+// Sections whose looping animations should only run while visible (see the end of main.css).
+const liveObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle('is-live', entry.isIntersecting)), { rootMargin: '10% 0px' })
+document.querySelectorAll('[data-hero], [data-project], [data-diagram], .project-intro').forEach((element) => liveObserver.observe(element))
+
 /* ---------- mobile menu ---------- */
 
 const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]')
@@ -371,6 +381,15 @@ if (vlibrasRoot) {
     }, { once: true })
     document.head.append(script)
   }
-  if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 3000 })
-  else setTimeout(load, 1500)
+  // Not needed until the visitor interacts: waiting for the first touch, key or scroll keeps it off the critical path
+  // (it pulls a large script and its own assets). Skipped entirely when the connection asked to save data.
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (!connection?.saveData) {
+    const start = () => {
+      ;['pointerdown', 'keydown', 'scroll'].forEach((type) => window.removeEventListener(type, start))
+      if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 2000 })
+      else setTimeout(load, 500)
+    }
+    ;['pointerdown', 'keydown', 'scroll'].forEach((type) => window.addEventListener(type, start, { once: true, passive: true }))
+  }
 }

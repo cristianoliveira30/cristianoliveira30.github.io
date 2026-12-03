@@ -6,7 +6,7 @@
   --color-card: #27272a;
   --color-border: #3f3f46;
   --color-muted: #a1a1aa;
-  --font-sans: Inter, Geist, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Inter Variable", Inter, Geist, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-xl: 0.875rem;
   --shadow-panel: 0 2rem 5rem rgb(0 0 0 / 0.35);
@@ -276,7 +276,6 @@
     border-radius: var(--radius-xl);
     background: linear-gradient(145deg, rgb(39 39 42 / 0.82), rgb(9 9 11 / 0.94));
     box-shadow: var(--shadow-panel);
-    backdrop-filter: blur(1.25rem);
   }
 
   .section-shell {
@@ -544,6 +543,11 @@
   }
 }
 
+/* anchors land below the fixed header when the browser scrolls natively (touch screens run without Lenis) */
+html {
+  scroll-padding-top: 5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -602,7 +606,6 @@
 
   .word {
     display: inline-block;
-    will-change: transform;
   }
 
   .text-gradient .word {
@@ -1277,7 +1280,6 @@
     padding: 0.85rem 1rem;
     pointer-events: none;
     translate: -50% calc(-100% - 0.75rem);
-    backdrop-filter: blur(10px);
     animation: pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -1562,7 +1564,8 @@
 
 /* ---------- textures ---------- */
 
-/* film grain over the whole page: one fixed layer, no blend modes (cheap to composite) */
+/* film grain over the whole page: one fixed layer, no blend modes. Skipped on touch/small screens, where a full-screen fixed layer costs scroll smoothness. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
 body::after {
   content: '';
   position: fixed;
@@ -1571,6 +1574,7 @@ body::after {
   pointer-events: none;
   opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 }
 
 /* per-section patterns, faded at the edges so they never compete with text */
@@ -1739,4 +1743,18 @@ body::after {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* Looping animations only run while their section is on screen (app.ts toggles .is-live).
+   Paused animations cost nothing per frame; the SVG flow lines alone repaint on the main thread every frame. */
+:where([data-hero], [data-project], [data-diagram], .project-intro):not(.is-live) :is(*, *::before, *::after) {
+  animation-play-state: paused !important;
+}
+
+/* The hero glow is a blurred layer: on phones keep it static instead of animating it. */
+@media (max-width: 899px) {
+  .hero-glow,
+  .hero-grid {
+    animation: none;
+  }
 }
