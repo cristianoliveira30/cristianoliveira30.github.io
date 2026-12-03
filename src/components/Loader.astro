@@ -1,0 +1,10 @@
+---
+// Intro curtain: shown while the page loads (fonts, images, scripts), then slides up and hands over to the hero animation.
+// Hidden unless <html> has .is-loading, which the inline script in BaseLayout sets only for visitors without reduced motion.
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <span class="loader-mark">CO</span>
+  <span class="loader-count"><b data-loader-count>0</b><i>%</i></span>
+  <span class="loader-bar"><span data-loader-bar></span></span>
+</div>

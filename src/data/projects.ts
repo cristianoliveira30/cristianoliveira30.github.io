@@ -21,7 +21,7 @@ export const projects: Project[] = [
       { value: '300+', label: { pt: 'Arquivos de teste (API e front-end)', en: 'Test files (API and front end)', de: 'Testdateien (API und Frontend)' } },
       { value: '237', label: { pt: 'Commits em dois meses', en: 'Commits in two months', de: 'Commits in zwei Monaten' } },
     ],
-    linkNoteKey: 'projects.private',
+    demoUrl: 'https://estudantes-teste.sistemasapex.com.br/',
   },
   {
     slug: 'tudo-core',

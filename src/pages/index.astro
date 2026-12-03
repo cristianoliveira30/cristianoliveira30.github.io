@@ -5,6 +5,7 @@ import CvDialog from '@/components/CvDialog.astro'
 import Experience from '@/components/Experience.astro'
 import Header from '@/components/Header.astro'
 import Hero from '@/components/Hero.astro'
+import Loader from '@/components/Loader.astro'
 import Projects from '@/components/Projects.astro'
 import Skills from '@/components/Skills.astro'
 import T from '@/components/T.astro'
@@ -12,6 +13,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 ---
 
 <BaseLayout>
+  <Loader />
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content"><T k="skip.content" /></a>
   <Header />

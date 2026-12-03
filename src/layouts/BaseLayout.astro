@@ -50,6 +50,11 @@ const jsonLd = {
       // Set before first paint so reveal/intro styles never flash visible content.
       document.documentElement.classList.add('js')
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion')
+      else {
+        // intro curtain; the timeout guarantees the page never stays covered if the script fails to run
+        document.documentElement.classList.add('is-loading')
+        setTimeout(() => document.documentElement.classList.remove('is-loading'), 8000)
+      }
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

@@ -140,8 +140,11 @@ applyLocale(initialLocale())
 
 /* ---------- motion ---------- */
 
+let intro: gsap.core.Timeline | null = null
+
 if (!reduceMotion) {
-  gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
+  // starts when the loader leaves (see runLoader at the end)
+  intro = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true })
     .fromTo('.hero-in', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, 0)
     .fromTo('.hero-line .word', { yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.05 }, 0.15)
     .fromTo('[data-hero-side]', { opacity: 0, x: 60, rotateY: -16 }, { opacity: 1, x: 0, rotateY: 0, duration: 1.6 }, 0.35)
@@ -393,3 +396,54 @@ if (vlibrasRoot) {
     ;['pointerdown', 'keydown', 'scroll'].forEach((type) => window.addEventListener(type, start, { once: true, passive: true }))
   }
 }
+
+/* ---------- intro loader ---------- */
+
+// Real signals (window load, fonts) plus a short minimum, so the curtain never just flashes. A timeout caps the wait on slow networks.
+function runLoader() {
+  const loader = document.querySelector<HTMLElement>('[data-loader]')
+  if (!loader || reduceMotion) {
+    root.classList.remove('is-loading')
+    loader?.remove()
+    intro?.play()
+    return
+  }
+  lenis?.stop()
+  const count = loader.querySelector<HTMLElement>('[data-loader-count]')
+  const bar = loader.querySelector<HTMLElement>('[data-loader-bar]')
+  const state = { value: 0 }
+  const render = () => {
+    if (count) count.textContent = String(Math.round(state.value))
+    if (bar) bar.style.transform = `scaleX(${state.value / 100})`
+  }
+  let target = 0
+  let leaving = false
+  const bump = (amount: number) => {
+    target = Math.min(100, target + amount)
+    gsap.to(state, { value: target, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: render, onComplete: () => { if (target >= 100) leave() } })
+  }
+  const leave = () => {
+    if (leaving) return
+    leaving = true
+    state.value = 100
+    render()
+    gsap.timeline({
+      onComplete: () => {
+        root.classList.remove('is-loading')
+        loader.remove()
+        lenis?.start()
+        setScrollbarWidth()
+        ScrollTrigger.refresh()
+      },
+    })
+      .to('.loader-mark, .loader-count', { opacity: 0, y: -24, duration: 0.35, ease: 'power2.in' })
+      .to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, 0.2)
+      .add(() => { intro?.play() }, 0.55)
+  }
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }))
+  void loaded.then(() => bump(45))
+  void document.fonts.ready.then(() => bump(25))
+  window.setTimeout(() => bump(30), 600)
+  window.setTimeout(() => { target = 100; bump(0) }, 4500)
+}
+runLoader()
