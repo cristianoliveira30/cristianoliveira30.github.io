@@ -1825,3 +1825,41 @@ html.is-loading {
   transform: scaleX(0);
   transform-origin: left;
 }
+
+/* Phones: diagrams appear instantly and stay still. Drawing the lines and nodes in (stroke-dashoffset, opacity, scale on SVG groups)
+   and the looping flow dashes are main-thread SVG repaints; measured on a throttled phone profile they were what made the projects
+   section stutter. Hover details still work by tap. */
+@media (max-width: 56.24rem) {
+  .node {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .edge-base {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .edge-dashed .edge-base {
+    opacity: 1;
+  }
+
+  .edge-flow,
+  .edge-label {
+    opacity: 1;
+    transition: none;
+  }
+
+  .edge-flow,
+  .node-hint {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .stack-over {
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+  }
+}

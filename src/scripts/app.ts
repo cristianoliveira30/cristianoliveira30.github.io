@@ -158,15 +158,24 @@ if (!reduceMotion) {
   // the viewport and must be fully scrolled through before the next part starts covering it.
   const coverRange = { trigger: '[data-hero]', start: 'bottom bottom', end: () => `+=${window.innerHeight}`, invalidateOnRefresh: true }
   ScrollTrigger.create({ ...coverRange, pin: true, pinSpacing: false })
+  // The hero shrinks while it is covered. Scaling that tall layer re-rasters it on every scroll frame, which a phone cannot do smoothly,
+  // so phones only get the darkening; large screens get the full effect.
   gsap.timeline({ scrollTrigger: { ...coverRange, scrub: true } })
-    .to('[data-hero-inner]', { scale: 0.86, yPercent: -4, ease: 'none' }, 0)
     .to('[data-hero-shade]', { opacity: 0.8, ease: 'none' }, 0)
-    .to('.hero-grid', { scale: 1.3, ease: 'none' }, 0)
     // fromTo: the cue starts hidden for the intro, so a plain .to would record 0 as its start value
     .fromTo('.hero-cue', { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false }, 0)
-  gsap.fromTo('.stack-over', { borderTopLeftRadius: '2.5rem', borderTopRightRadius: '2.5rem' }, {
-    borderTopLeftRadius: '0rem', borderTopRightRadius: '0rem', ease: 'none',
-    scrollTrigger: { trigger: '.stack-over', start: 'top 70%', end: 'top top', scrub: true },
+  mm.add('(min-width: 768px)', () => {
+    gsap.timeline({ scrollTrigger: { ...coverRange, scrub: true } })
+      .to('[data-hero-inner]', { scale: 0.86, yPercent: -4, ease: 'none' }, 0)
+      .to('.hero-grid', { scale: 1.3, ease: 'none' }, 0)
+  })
+  // Animating the radius of the whole page body repaints it every frame (it was the main cause of jank when leaving the hero on a
+  // throttled phone profile), so only large screens get the scrubbed corners; phones keep a fixed small radius (see main.css).
+  mm.add('(min-width: 768px)', () => {
+    gsap.fromTo('.stack-over', { borderTopLeftRadius: '2.5rem', borderTopRightRadius: '2.5rem' }, {
+      borderTopLeftRadius: '0rem', borderTopRightRadius: '0rem', ease: 'none',
+      scrollTrigger: { trigger: '.stack-over', start: 'top 70%', end: 'top top', scrub: true },
+    })
   })
 
   mm.add('(min-width: 768px)', () => {
