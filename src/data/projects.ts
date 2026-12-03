@@ -38,6 +38,7 @@ export const projects: Project[] = [
       { value: '5', label: { pt: 'Cenas fixadas no scroll', en: 'Scroll-pinned scenes', de: 'Beim Scrollen fixierte Szenen' } },
     ],
     showcase: 'tudo',
+    demoUrl: 'https://tudoconveniencias.com.br',
     linkNoteKey: 'projects.client',
   },
   {
