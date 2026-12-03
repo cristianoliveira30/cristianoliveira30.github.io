@@ -96,11 +96,11 @@ export const homelabDiagram: Diagram = {
       pt: 'Acesso administrativo de qualquer lugar. O Grafana só abre por essa VPN (tailscale serve).',
       en: 'Administrative access from anywhere. Grafana is only reachable through this VPN (tailscale serve).',
       de: 'Administrativer Zugriff von überall. Grafana ist nur über dieses VPN erreichbar (tailscale serve).' } },
-    { id: 'caddy', x: 470, y: 150, w: 310, h: 100, tone: 'blue', title: 'Caddy', sub: ['só em 127.0.0.1', 'log de acesso · banimento de IPs'], info: {
+    { id: 'caddy', x: 470, y: 150, w: 310, h: 100, tone: 'blue', title: 'Caddy', sub: ['só em 127.0.0.1', 'log · banimento de IPs'], info: {
       pt: 'Proxy reverso que escuta só em loopback (o Android derruba sockets presos ao IP da VPN) e bloqueia IPs banidos.',
       en: 'Reverse proxy listening on loopback only (Android destroys sockets bound to the VPN address) and blocking banned IPs.',
       de: 'Reverse Proxy nur auf Loopback (Android zerstört an die VPN-Adresse gebundene Sockets), sperrt gebannte IPs.' } },
-    { id: 'sites', x: 470, y: 330, w: 310, h: 110, tone: 'blue', title: '3 sites no celular', sub: ['2 Laravel (um com Reverb) · 1 Nuxt', 'MariaDB · PostgreSQL'], info: {
+    { id: 'sites', x: 470, y: 330, w: 310, h: 110, tone: 'blue', title: '3 sites no celular', sub: ['2 Laravel · 1 Nuxt', 'MariaDB · PostgreSQL'], info: {
       pt: 'Dois sites Laravel (um com Vue e WebSocket em tempo real) e um Nuxt, com php-fpm, Node e dois bancos, em 3,8 GB de RAM.',
       en: 'Two Laravel sites (one with Vue and real-time WebSocket) and one Nuxt site, with php-fpm, Node and two databases, in 3.8 GB of RAM.',
       de: 'Zwei Laravel-Seiten (eine mit Vue und Echtzeit-WebSocket) und eine Nuxt-Seite, mit php-fpm, Node und zwei Datenbanken in 3,8 GB RAM.' } },
@@ -130,6 +130,87 @@ export const homelabDiagram: Diagram = {
     { from: 'exporter', to: 'grafana', d: [1060, 250, 1060, 330], label: 'scrape' },
     { from: 'grafana', to: 'mail', d: [1060, 440, 1060, 510] },
     { from: 'guards', to: 'mail', d: [780, 565, 900, 565], label: 'se o PC cair', dashed: true },
+  ]),
+}
+
+export const studentsDiagram: Diagram = {
+  height: 500,
+  footer: 'Monorepo · Docker Compose · GitLab CI com lock, backup e rollback · Vitest + Playwright',
+  nodes: shiftNodes([
+    { id: 'vue', x: 60, y: 220, w: 260, h: 120, tone: 'blue', title: 'Vue 3 app', sub: ['aluno · painel admin', 'Pinia · WebSocket'], info: {
+      pt: 'App do aluno e painel de administração; fala com a API por HTTP e recebe eventos por WebSocket ligado à sessão.',
+      en: 'Student app and admin panel; talks to the API over HTTP and receives events over a session-bound WebSocket.',
+      de: 'Studierenden-App und Admin-Panel; spricht per HTTP mit der API und erhält Ereignisse über einen sitzungsgebundenen WebSocket.' } },
+    { id: 'api', x: 430, y: 220, w: 320, h: 120, tone: 'blue', title: 'NestJS API', sub: ['monólito modular · /api/v1', 'Core determinístico · JWT + refresh'], info: {
+      pt: 'Regras de estudo (mastery, retenção, sessão) vivem num Core determinístico; o LLM nunca decide regra de negócio.',
+      en: 'Study rules (mastery, retention, session) live in a deterministic Core; the LLM never decides business rules.',
+      de: 'Lernregeln (Mastery, Retention, Sitzung) liegen in einem deterministischen Core; das LLM entscheidet nie über Geschäftsregeln.' } },
+    { id: 'router', x: 900, y: 150, w: 320, h: 90, tone: 'purple', title: 'Roteador de IA', sub: ['multi-provedor · fallback'], info: {
+      pt: 'Escolhe o modelo por plano, troca de provedor em caso de erro e cobra a cota por tokens do modelo que respondeu.',
+      en: 'Picks the model by plan, switches provider on errors and charges quota by the tokens of the model that answered.',
+      de: 'Wählt das Modell je Tarif, wechselt bei Fehlern den Anbieter und rechnet das Kontingent nach Tokens des antwortenden Modells ab.' } },
+    { id: 'rag', x: 900, y: 290, w: 320, h: 90, tone: 'purple', title: 'apex-rag', sub: ['FastAPI · embeddings · /retrieve'], info: {
+      pt: 'Serviço Python que só recupera trechos; prompt, modelo e cobrança ficam no backend, e o conteúdo recuperado nunca é autoridade.',
+      en: 'Python service that only retrieves passages; prompt, model and billing stay in the backend, and retrieved content is never authority.',
+      de: 'Python-Dienst, der nur Passagen abruft; Prompt, Modell und Abrechnung bleiben im Backend, abgerufene Inhalte sind nie Autorität.' } },
+    { id: 'pay', x: 900, y: 430, w: 320, h: 90, tone: 'purple', title: 'Aurora Payments', sub: ['gateway independente'], info: {
+      pt: 'Cobrança por um serviço separado, chamado só pelo backend; benefícios e limites continuam determinísticos no Core.',
+      en: 'Billing through a separate service called only by the backend; benefits and limits stay deterministic in the Core.',
+      de: 'Abrechnung über einen separaten Dienst, den nur das Backend aufruft; Vorteile und Limits bleiben deterministisch im Core.' } },
+    { id: 'pg', x: 430, y: 470, w: 150, h: 100, tone: 'emerald', title: 'Postgres 17', sub: ['RLS · migrations'], info: {
+      pt: 'SQL parametrizado, migrations com checksum e Row-Level Security isolando os dados de cada organização.',
+      en: 'Parameterized SQL, checksummed migrations and Row-Level Security isolating each organization’s data.',
+      de: 'Parametrisiertes SQL, Migrationen mit Prüfsumme und Row-Level Security, die die Daten jeder Organisation trennt.' } },
+    { id: 's3', x: 600, y: 470, w: 150, h: 100, tone: 'emerald', title: 'Storage S3', sub: ['documentos'], info: {
+      pt: 'Armazenamento compatível com S3 para documentos; o mesmo adapter aceita RustFS, MinIO ou S3.',
+      en: 'S3-compatible storage for documents; the same adapter accepts RustFS, MinIO or S3.',
+      de: 'S3-kompatibler Speicher für Dokumente; derselbe Adapter akzeptiert RustFS, MinIO oder S3.' } },
+    { id: 'worker', x: 60, y: 470, w: 300, h: 100, tone: 'blue', title: 'Worker de filas', sub: ['outbox no Postgres', 'ingestão · embeddings'], info: {
+      pt: 'Processo separado que consome a fila durável (documentos, URLs, reindexação) e chama o RAG.',
+      en: 'A separate process that consumes the durable queue (documents, URLs, reindexing) and calls the RAG service.',
+      de: 'Eigener Prozess, der die dauerhafte Queue (Dokumente, URLs, Neuindizierung) abarbeitet und den RAG-Dienst aufruft.' } },
+  ]),
+  edges: shiftEdges([
+    { from: 'vue', to: 'api', d: [320, 280, 430, 280], label: 'HTTP · WS' },
+    { from: 'api', to: 'router', d: [750, 255, 900, 195] },
+    { from: 'api', to: 'rag', d: [750, 285, 900, 335] },
+    { from: 'api', to: 'pay', d: [750, 315, 900, 475] },
+    { from: 'api', to: 'pg', d: [505, 340, 505, 470] },
+    { from: 'api', to: 's3', d: [675, 340, 675, 470] },
+    { from: 'api', to: 'worker', d: [470, 340, 260, 470], label: 'fila', dashed: true },
+  ]),
+}
+
+export const belemDiagram: Diagram = {
+  height: 500,
+  footer: 'Nuxt 4 · Docker Compose · Vitest · hospedado no homelab (celular Android)',
+  nodes: shiftNodes([
+    { id: 'web', x: 60, y: 220, w: 260, h: 120, tone: 'blue', title: 'App Nuxt (PWA)', sub: ['visitante · cidadão', 'mapa Leaflet · protocolo'], info: {
+      pt: 'Interface instalável: o cidadão registra a ocorrência, acompanha pelo protocolo e vê as demais no mapa.',
+      en: 'Installable interface: citizens report an issue, track it by protocol number and see others on the map.',
+      de: 'Installierbare Oberfläche: Bürger melden ein Problem, verfolgen es per Protokollnummer und sehen andere auf der Karte.' } },
+    { id: 'api', x: 430, y: 220, w: 320, h: 120, tone: 'blue', title: 'API Nitro', sub: ['Zod · CPF validado no servidor', 'cidadão · servidor · admin'], info: {
+      pt: 'Valida tudo no servidor e aplica as permissões por papel; o dashboard devolve 401 sem login e 403 para cidadão.',
+      en: 'Validates everything on the server and enforces role permissions; the dashboard returns 401 without login and 403 for citizens.',
+      de: 'Validiert alles auf dem Server und erzwingt Rollenrechte; das Dashboard liefert 401 ohne Login und 403 für Bürger.' } },
+    { id: 'auth', x: 900, y: 150, w: 320, h: 90, tone: 'purple', title: 'Better Auth', sub: ['sessões · Google opcional'], info: {
+      pt: 'Autenticação e contas; servidores são criados pelo administrador e trocam a senha no primeiro acesso.',
+      en: 'Authentication and accounts; staff are created by the administrator and change their password on first login.',
+      de: 'Authentifizierung und Konten; Mitarbeitende legt der Admin an, sie ändern das Passwort beim ersten Login.' } },
+    { id: 'pg', x: 900, y: 290, w: 320, h: 90, tone: 'emerald', title: 'PostgreSQL 16', sub: ['contas · ocorrências'], info: {
+      pt: 'Guarda contas e ocorrências; a consulta pública por protocolo não expõe dados pessoais.',
+      en: 'Stores accounts and reports; the public lookup by protocol exposes no personal data.',
+      de: 'Speichert Konten und Meldungen; die öffentliche Abfrage per Protokoll zeigt keine personenbezogenen Daten.' } },
+    { id: 'panel', x: 60, y: 470, w: 300, h: 100, tone: 'blue', title: 'Painel do servidor', sub: ['fila · dashboard ApexCharts'], info: {
+      pt: 'Área restrita para priorizar atendimentos, atualizar o status e acompanhar indicadores.',
+      en: 'Restricted area to prioritize requests, update status and follow indicators.',
+      de: 'Geschützter Bereich, um Anfragen zu priorisieren, den Status zu aktualisieren und Kennzahlen zu verfolgen.' } },
+  ]),
+  edges: shiftEdges([
+    { from: 'web', to: 'api', d: [320, 280, 430, 280], label: 'HTTPS' },
+    { from: 'api', to: 'auth', d: [750, 255, 900, 195] },
+    { from: 'api', to: 'pg', d: [750, 295, 900, 335], label: 'SQL' },
+    { from: 'panel', to: 'api', d: [260, 470, 470, 340], label: 'só servidores', dashed: true },
   ]),
 }
 

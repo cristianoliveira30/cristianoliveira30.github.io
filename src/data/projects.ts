@@ -3,10 +3,26 @@ import apexFinanceMobile from '@/assets/images/projects/apex-finance-mobile-384.
 import ecommerce from '@/assets/images/projects/ecomerce-1280.webp'
 import microempresas from '@/assets/images/projects/microempresas-1280.webp'
 import tudoHero from '@/assets/images/projects/tudo-hero.png'
-import { homelabDiagram, parishDiagram, pereDiagram, platformDiagram, tudoCoreDiagram } from '@/data/diagrams'
+import { belemDiagram, homelabDiagram, parishDiagram, pereDiagram, platformDiagram, studentsDiagram, tudoCoreDiagram } from '@/data/diagrams'
 import type { Project } from '@/types/portfolio'
 
 export const projects: Project[] = [
+  {
+    slug: 'apex-students',
+    color: '#312e81',
+    accent: '#a5b4fc',
+    titleKey: 'project.students.title',
+    descriptionKey: 'project.students.description',
+    technologies: ['NestJS', 'TypeScript', 'Vue 3', 'PostgreSQL 17', 'FastAPI', 'RAG', 'Docker', 'GitLab CI', 'Vitest', 'Playwright'],
+    highlightKeys: ['project.students.highlight1', 'project.students.highlight2'],
+    diagram: { data: studentsDiagram, altKey: 'project.students.alt' },
+    metrics: [
+      { value: '13', label: { pt: 'ADRs registrando as decisões de arquitetura', en: 'ADRs recording architecture decisions', de: 'ADRs zur Dokumentation der Architekturentscheidungen' } },
+      { value: '300+', label: { pt: 'Arquivos de teste (API e front-end)', en: 'Test files (API and front end)', de: 'Testdateien (API und Frontend)' } },
+      { value: '237', label: { pt: 'Commits em dois meses', en: 'Commits in two months', de: 'Commits in zwei Monaten' } },
+    ],
+    linkNoteKey: 'projects.private',
+  },
   {
     slug: 'tudo-core',
     color: '#064e3b',
@@ -65,7 +81,6 @@ export const projects: Project[] = [
       { value: '3', label: { pt: 'Sites em um Android antigo (3,8 GB de RAM)', en: 'Sites on an old Android phone (3.8 GB RAM)', de: 'Seiten auf einem alten Android-Handy (3,8 GB RAM)' } },
       { value: '35 s', label: { pt: 'Para o banco voltar sozinho após ser derrubado de propósito', en: 'For the database to recover on its own after being killed on purpose', de: 'Bis die Datenbank nach absichtlichem Abschuss selbst zurückkehrt' } },
       { value: '10', label: { pt: 'Alertas por e-mail definidos com Terraform', en: 'Email alerts defined with Terraform', de: 'Mit Terraform definierte E-Mail-Alarme' } },
-      { value: '0', label: { pt: 'Falhas num deploy consultado a cada segundo', en: 'Failures during a deploy polled every second', de: 'Fehler bei einem sekündlich abgefragten Deployment' } },
     ],
     links: [
       { label: 'Portal paroquial', url: 'https://paroquiasaodomingos.sistemasapex.com.br/' },
@@ -100,7 +115,7 @@ export const projects: Project[] = [
         altKey: 'project.finance.mobileAlt',
       },
     },
-    linkNoteKey: 'projects.private',
+    demoUrl: 'https://financeiro.sistemasapex.com.br/',
   },
   {
     slug: 'parish-portal',
@@ -113,6 +128,19 @@ export const projects: Project[] = [
     diagram: { data: parishDiagram, altKey: 'project.parish.alt' },
     metrics: [{ value: '85', label: { pt: 'Testes Pest, incluindo criptografia', en: 'Pest tests, including encryption', de: 'Pest-Tests inkl. Verschlüsselung' } }],
     codeUrl: 'https://github.com/cristianoliveira30/ProjJuventudeParoquial',
+    demoUrl: 'https://paroquiasaodomingos.sistemasapex.com.br/',
+  },
+  {
+    slug: 'ajuda-belem',
+    color: '#14532d',
+    accent: '#4ade80',
+    titleKey: 'project.belem.title',
+    descriptionKey: 'project.belem.description',
+    technologies: ['Nuxt 4', 'TypeScript', 'Nuxt UI', 'Better Auth', 'PostgreSQL', 'Leaflet', 'ApexCharts', 'Zod', 'Vitest', 'Docker'],
+    highlightKeys: ['project.belem.highlight1', 'project.belem.highlight2'],
+    diagram: { data: belemDiagram, altKey: 'project.belem.alt' },
+    metrics: [{ value: '4', label: { pt: 'Perfis de acesso com permissões distintas', en: 'Access roles with distinct permissions', de: 'Zugriffsrollen mit eigenen Berechtigungen' } }],
+    demoUrl: 'https://ajuda-belem.sistemasapex.com.br/',
   },
   {
     slug: 'financas-pessoais',
