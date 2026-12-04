@@ -49,6 +49,8 @@ const jsonLd = {
     <script is:inline>
       // Set before first paint so reveal/intro styles never flash visible content.
       document.documentElement.classList.add('js')
+      // high contrast (Apex Students' useTheme): applied before paint so the page never flashes the normal palette
+      try { if (localStorage.getItem('portfolio-contrast') === 'high') document.documentElement.dataset.contrast = 'high' } catch {}
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion')
       else {
         // intro curtain; the timeout guarantees the page never stays covered if the script fails to run

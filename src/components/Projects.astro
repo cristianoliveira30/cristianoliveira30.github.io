@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, Check, CodeXml, ExternalLink, Lock } from '@lucide/astro'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CodeXml, ExternalLink, Lock } from '@lucide/astro'
 
 import ProjectMedia from '@/components/ProjectMedia.astro'
 import L from '@/components/L.astro'
@@ -16,12 +16,20 @@ import { i18nAttr } from '@/i18n'
         <h2 id="projects-title" class="projects-title"><T k="projects.title" /></h2>
         <p class="mt-6 max-w-xl text-lg leading-8 text-muted"><T k="projects.description" /></p>
         <p class="projects-hint" aria-hidden="true"><T k="projects.scroll" /> <ArrowRight size={18} /></p>
+        <nav class="projects-jump" {...i18nAttr('aria-label', 'projects.index')}>
+          <p class="projects-jump-label" aria-hidden="true"><T k="projects.index" /></p>
+          <ol>
+            {projects.map((project, index) => (
+              <li><a href={`#projeto-${project.slug}`} data-project-jump><span class="jump-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><T k={project.titleKey} /></a></li>
+            ))}
+          </ol>
+        </nav>
         <span class="projects-total" aria-hidden="true">{String(projects.length).padStart(2, '0')}</span>
       </div>
     </div>
 
       {projects.map((project, index) => (
-        <article class="project-panel" style={`--panel:${project.color};--accent:${project.accent}`} data-project>
+        <article id={`projeto-${project.slug}`} tabindex="-1" class="project-panel" style={`--panel:${project.color};--accent:${project.accent}`} data-project>
          <span class="panel-orb" aria-hidden="true" data-orb></span>
          <span class="panel-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
          <span class="panel-rings" aria-hidden="true"></span>
@@ -94,4 +102,9 @@ import { i18nAttr } from '@/i18n'
       ))}
   </div>
   <div class="projects-progress" aria-hidden="true"><span data-projects-bar></span></div>
+  <div class="projects-pager" data-projects-pager>
+    <button type="button" data-projects-step="-1" {...i18nAttr('aria-label', 'projects.prev')}><ArrowLeft aria-hidden="true" size={18} /></button>
+    <p aria-hidden="true"><span data-projects-current>01</span><span class="projects-pager-total"> / {String(projects.length).padStart(2, '0')}</span></p>
+    <button type="button" data-projects-step="1" {...i18nAttr('aria-label', 'projects.next')}><ArrowRight aria-hidden="true" size={18} /></button>
+  </div>
 </section>

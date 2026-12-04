@@ -1,0 +1,23 @@
+---
+import { projects } from '@/data/projects'
+
+// The stack actually used in the projects below, most frequent first (no invented skills).
+const counts = new Map<string, number>()
+// versions are dropped so "Laravel 12" and "Laravel" count as one
+projects.forEach((project) => project.technologies.forEach((raw) => {
+  const tech = raw.replace(/\s+\d+(\.\d+)*$/, '')
+  counts.set(tech, (counts.get(tech) ?? 0) + 1)
+}))
+const technologies = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([tech]) => tech)
+---
+
+<!-- Decorative: the same technologies are listed, readable, in Skills and in each project. -->
+<div class="marquee" aria-hidden="true" data-marquee>
+  <div class="marquee-track" data-marquee-track>
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {technologies.map((tech) => <><span class="marquee-item">{tech}</span><span class="marquee-dot">✦</span></>)}
+      </div>
+    ))}
+  </div>
+</div>

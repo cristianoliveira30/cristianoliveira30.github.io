@@ -941,7 +941,18 @@ html {
     z-index: 2;
     overflow: clip;
     background: var(--color-background);
-    box-shadow: 0 -2.5rem 5rem rgb(0 0 0 / 0.55), 0 -1px 0 rgb(255 255 255 / 0.08);
+    box-shadow: 0 -2.5rem 5rem rgb(0 0 0 / 0.55), 0 -1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  /* soft light along the top edge so the card reads as a surface lifting over the hero */
+  .stack-over::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 7rem;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.05), transparent);
   }
 
   .projects {
@@ -1862,4 +1873,360 @@ html.is-loading {
     border-top-left-radius: 1.5rem;
     border-top-right-radius: 1.5rem;
   }
+}
+
+/* ---------- UX additions (techniques brought from the Apex Students front end) ---------- */
+
+/* header: hides while reading down, returns on the way up (app.ts toggles data-header-hidden) */
+.site-header {
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), background-color 400ms ease, border-color 400ms ease, box-shadow 400ms ease;
+}
+
+[data-header-hidden] .site-header {
+  transform: translateY(-110%);
+}
+
+/* where am I: the current section is marked in the menu (aria-current, set by an IntersectionObserver) */
+.nav-link[aria-current='true'] {
+  color: white;
+}
+
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+.mobile-nav-link[aria-current='true'] {
+  background: rgb(255 255 255 / 0.06);
+  color: white;
+}
+
+.header-action[aria-current='true'] {
+  border-color: #60a5fa;
+}
+
+.contrast-toggle {
+  color: var(--color-muted);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.contrast-toggle:hover {
+  color: white;
+}
+
+.contrast-toggle[aria-pressed='true'] {
+  border-color: #fde047;
+  color: #fde047;
+}
+
+/* velocity marquee at the top of the card that covers the hero */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+
+/* edge fades as overlays: a mask on the moving band would be re-composited every frame */
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: clamp(2rem, 8vw, 8rem);
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-background), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-background), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.marquee-item {
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
+  color: transparent;
+  font-size: clamp(2.2rem, 6.5vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.3);
+}
+
+.marquee-item:nth-child(4n + 1) {
+  color: #fafafa;
+  -webkit-text-stroke: 0;
+}
+
+.marquee-dot {
+  color: #60a5fa;
+  font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+}
+
+/* projects: jump list in the intro + "03 / 11" pager while the track is pinned */
+.projects-jump {
+  position: relative;
+  z-index: 1;
+  max-width: 54rem;
+  margin-top: 2.25rem;
+}
+
+.projects-jump-label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-jump ol {
+  display: grid;
+  margin-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* one row per project, like an index: 44px rows are comfortable to tap */
+.projects-jump a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.85rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  padding: 0.35rem 0.25rem;
+  color: #d4d4d8;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  transition: color 200ms ease, padding 450ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+
+.projects-jump a::after {
+  content: '→';
+  margin-left: auto;
+  color: #60a5fa;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projects-jump .jump-num {
+  flex-shrink: 0;
+  color: #60a5fa;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.projects-jump a:is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, rgb(37 99 235 / 0.12), transparent);
+  padding-left: 0.85rem;
+  color: white;
+}
+
+.projects-jump a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* sideways mode: the index becomes a second column next to the title, so it fits short laptop screens too */
+.projects.is-horizontal .project-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 30rem);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 6rem);
+}
+
+.projects.is-horizontal .project-intro-inner > :not(.projects-jump, .projects-total) {
+  grid-column: 1;
+}
+
+.projects.is-horizontal .projects-jump {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  margin-top: 0;
+}
+
+@media (max-height: 760px) {
+  .projects.is-horizontal .projects-jump a {
+    min-height: 2.1rem;
+    padding-block: 0.2rem;
+    font-size: 0.85rem;
+  }
+
+  .projects.is-horizontal .projects-title {
+    font-size: clamp(3rem, 15svh, 10rem);
+  }
+}
+
+.project-panel:focus {
+  outline: none;
+}
+
+.projects-pager {
+  display: none;
+}
+
+.projects.is-horizontal .projects-pager {
+  position: absolute;
+  right: clamp(2rem, 5vw, 5rem);
+  bottom: 2.6rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.projects-pager button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgb(9 9 11 / 0.6);
+  color: white;
+  transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.projects-pager button:hover:not(:disabled) {
+  border-color: #60a5fa;
+  background: rgb(96 165 250 / 0.14);
+}
+
+.projects-pager button:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.projects-pager p {
+  min-width: 4.75rem;
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.projects-pager-total {
+  color: var(--color-muted);
+}
+
+/* contact composer */
+.contact-compose {
+  max-width: 46rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: rgb(24 24 27 / 0.55);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.compose-legend {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.topic-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  color: #d4d4d8;
+  font-size: 0.9rem;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+/* the radio stays in the page (keyboard and screen readers use it); only its default look is hidden */
+.topic-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.topic-chip:hover {
+  border-color: #71717a;
+}
+
+.topic-chip:has(input:checked) {
+  border-color: #60a5fa;
+  background: rgb(37 99 235 / 0.2);
+  color: white;
+}
+
+.topic-chip:has(input:focus-visible) {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.copy-email .copy-done {
+  display: none;
+}
+
+.copy-email.is-copied {
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.copy-email.is-copied .copy-idle {
+  display: none;
+}
+
+.copy-email.is-copied .copy-done {
+  display: inline;
+}
+
+/* high contrast (toggle in the header): stronger text and borders, no faded or gradient text */
+html[data-contrast='high'] {
+  --color-muted: #e4e4e7;
+  --color-border: #a1a1aa;
+}
+
+html[data-contrast='high'] :is(.text-zinc-300, .text-zinc-400, .text-zinc-500, .tech-chip, .projects-jump a, .topic-chip, .nav-link, .mobile-nav-link) {
+  color: #fafafa;
+}
+
+html[data-contrast='high'] .text-gradient .word {
+  background: none;
+  color: #fafafa;
+}
+
+html[data-contrast='high'] .fill-word {
+  opacity: 1 !important;
+}
+
+html[data-contrast='high'] .marquee-item {
+  color: #fafafa;
+  -webkit-text-stroke: 0;
+}
+
+html[data-contrast='high'] :focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+
+html[data-contrast='high'] .site-header {
+  background: #09090b;
+}
+
+html[data-contrast='high'] body::after {
+  display: none;
 }

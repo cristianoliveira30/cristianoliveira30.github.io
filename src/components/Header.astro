@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Menu } from '@lucide/astro'
+import { ArrowUpRight, Contrast, Menu } from '@lucide/astro'
 
 import LanguageSelect from '@/components/LanguageSelect.astro'
 import T from '@/components/T.astro'
@@ -16,6 +16,9 @@ import { i18nAttr } from '@/i18n'
     </nav>
 
     <div class="hidden items-center gap-3 md:flex">
+      <button type="button" class="icon-button contrast-toggle" aria-pressed="false" data-contrast-toggle {...i18nAttr('aria-label', 'a11y.contrast')}>
+        <Contrast aria-hidden="true" size={18} />
+      </button>
       <LanguageSelect />
       <a class="header-action" href="#contato">
         <T k="nav.contact" />
@@ -30,7 +33,12 @@ import { i18nAttr } from '@/i18n'
       <nav class="mobile-nav absolute right-0 top-12 w-56 rounded-xl border border-border bg-surface p-2 shadow-2xl" {...i18nAttr('aria-label', 'nav.mobile')}>
         {navigationItems.map((item) => <a class="mobile-nav-link" href={item.href}><T k={item.labelKey} /></a>)}
         <a class="mobile-nav-link text-white" href="#contato"><T k="nav.contact" /></a>
-        <div class="border-t border-border p-2 pt-3"><LanguageSelect /></div>
+        <div class="flex items-center gap-2 border-t border-border p-2 pt-3">
+          <LanguageSelect />
+          <button type="button" class="icon-button contrast-toggle" aria-pressed="false" data-contrast-toggle {...i18nAttr('aria-label', 'a11y.contrast')}>
+            <Contrast aria-hidden="true" size={18} />
+          </button>
+        </div>
       </nav>
     </details>
   </div>
