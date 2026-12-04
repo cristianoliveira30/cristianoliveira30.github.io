@@ -36,13 +36,13 @@ import { i18nAttr } from '@/i18n'
          <div class="project-panel-inner">
           <div class="project-copy" data-project-copy>
             <p class="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
-            <h3 class="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl"><T k={project.titleKey} /></h3>
+            <h3 class="project-title mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl"><span class="project-title-in"><T k={project.titleKey} /></span></h3>
             <p class="mt-4 text-base leading-7 text-muted"><T k={project.descriptionKey} /></p>
 
             {project.metrics && (
               <dl class="project-metrics">
-                {project.metrics.map((metric) => (
-                  <div>
+                {project.metrics.map((metric, i) => (
+                  <div style={`--i:${i}`}>
                     <dt><L {...metric.label} /></dt>
                     <dd>
                       {metric.before && <><s>{metric.before}</s><span class="metric-arrow" aria-hidden="true">→</span></>}
@@ -54,19 +54,19 @@ import { i18nAttr } from '@/i18n'
             )}
 
             <ul class="mt-6 flex flex-wrap gap-2" {...i18nAttr('aria-label', 'projects.technologies', { name: project.titleKey })}>
-              {project.technologies.map((technology) => <li class="tech-chip">{technology}</li>)}
+              {project.technologies.map((technology, i) => <li class="tech-chip" style={`--i:${i}`}>{technology}</li>)}
             </ul>
 
             <ul class="mt-6 space-y-2" {...i18nAttr('aria-label', 'projects.highlights')}>
-              {project.highlightKeys.map((key) => (
-                <li class="flex gap-2 text-sm text-zinc-300">
+              {project.highlightKeys.map((key, i) => (
+                <li class="flex gap-2 text-sm text-zinc-300" style={`--i:${i}`}>
                   <Check class="mt-0.5 shrink-0 text-emerald-400" aria-hidden="true" size={16} />
                   <T k={key} />
                 </li>
               ))}
             </ul>
 
-            <div class="mt-7 flex flex-wrap gap-3">
+            <div class="project-actions mt-7 flex flex-wrap gap-3">
               {project.codeUrl && (
                 <a class="project-action" href={project.codeUrl} target="_blank" rel="noreferrer">
                   <CodeXml aria-hidden="true" size={17} />

@@ -239,6 +239,8 @@ if (!reduceMotion) {
       lefts.forEach((left, i) => { if (left <= x) index = i })
       if (index === current) return
       current = index
+      // only the slide in view plays its entrance; the one leaving hides again (replays when the visitor comes back)
+      panels.forEach((panel, i) => panel.classList.toggle('is-active', i === index))
       if (counter) counter.textContent = String(Math.max(1, index)).padStart(2, '0')
       stepButtons.forEach((button) => { button.disabled = Number(button.dataset.projectsStep) < 0 ? index === 0 : index === panels.length - 1 })
     }
@@ -259,14 +261,17 @@ if (!reduceMotion) {
     }
     projectNav = { goTo: (panel, immediate) => goTo(panels.indexOf(panel), immediate), step: (delta) => goTo(Math.max(0, current) + delta) }
     gsap.utils.toArray<HTMLElement>('[data-project]').forEach((panel) => {
-      const trigger = { trigger: panel, containerAnimation: scroll, start: 'left 90%', end: 'left 25%', scrub: true }
-      gsap.fromTo(panel.querySelector('[data-project-copy]'), { x: 140, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: trigger })
       // decorations drift at different speeds than the content for depth
       gsap.fromTo(panel.querySelector('[data-orb]'), { xPercent: 60 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: scroll, start: 'left right', end: 'right left', scrub: true } })
       gsap.fromTo(panel.querySelector('.panel-number'), { xPercent: 40 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: scroll, start: 'left right', end: 'right left', scrub: true } })
-      gsap.fromTo(panel.querySelector('[data-project-visual]'), { xPercent: 30, scale: 0.86, rotateY: -14 }, { xPercent: 0, scale: 1, rotateY: 0, ease: 'none', scrollTrigger: { ...trigger } })
     })
-    return () => { section.classList.remove('is-horizontal'); projectNav = null }
+    return () => {
+      section.classList.remove('is-horizontal')
+      projectNav = null
+      // stacked again: each slide replays its entrance as it scrolls into view
+      panels.forEach((panel) => panel.classList.remove('is-active'))
+      panels.forEach((panel) => revealObserver.observe(panel))
+    }
   })
 
   // Statements light up word by word while scrolling; rebuilt when the language changes the words.
@@ -387,6 +392,19 @@ const drawObserver = new IntersectionObserver((entries) => entries.forEach((entr
   drawObserver.unobserve(entry.target)
 }), { threshold: 0.3 })
 document.querySelectorAll('[data-diagram]').forEach((figure) => drawObserver.observe(figure))
+
+// Project slides play their entrance once they are active (main.css, "slide entrance"). Sideways, the pinned track
+// picks the active slide; stacked (phones, short screens), a slide becomes active when it scrolls into view.
+const projectsSection = document.querySelector<HTMLElement>('[data-projects]')
+const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  if (!entry.isIntersecting || projectsSection?.classList.contains('is-horizontal')) return
+  entry.target.classList.add('is-active')
+  revealObserver.unobserve(entry.target)
+}), { rootMargin: '0px 0px -18% 0px' })
+if (projectsSection && !reduceMotion) {
+  projectsSection.classList.add('has-reveal')
+  projectsSection.querySelectorAll('[data-project]').forEach((panel) => revealObserver.observe(panel))
+}
 
 // Sections whose looping animations should only run while visible (see the end of main.css).
 const liveObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle('is-live', entry.isIntersecting)), { rootMargin: '10% 0px' })

@@ -2230,3 +2230,72 @@ html[data-contrast='high'] .site-header {
 html[data-contrast='high'] body::after {
   display: none;
 }
+
+/* ---------- slide entrance (Apex Students' "how it works" panels) ----------
+   Each project slide plays its entrance when it becomes the active one (app.ts sets .is-active): the title rises from
+   behind a mask, then text, metrics, chips, highlights and actions follow in a stagger, and the visual settles in while its
+   corner brackets close. Leaving, a slide hides quickly with no delay so it can replay when the visitor comes back.
+   Only transform and opacity animate. Without JS (.has-reveal) or with reduced motion, nothing is hidden. */
+.project-title {
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.08em;
+}
+
+.project-title-in {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects.has-reveal [data-project] :is(.project-index, .project-copy > p, .project-metrics > div, .tech-chip,
+    .project-copy .space-y-2 > li, .project-actions > *) {
+    opacity: 0;
+    transform: translate3d(0, 1.1rem, 0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .projects.has-reveal [data-project] .project-title-in {
+    transform: translate3d(0, 110%, 0);
+    transition: transform 0.3s ease;
+  }
+
+  .projects.has-reveal [data-project] .project-visual {
+    opacity: 0;
+    transform: translate3d(3rem, 0, 0) scale(0.94);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .projects.has-reveal [data-project] .project-visual::before,
+  .projects.has-reveal [data-project] .project-visual::after {
+    opacity: 0;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+
+  .projects.has-reveal [data-project] .project-visual::before { translate: -0.9rem -0.9rem; }
+  .projects.has-reveal [data-project] .project-visual::after { translate: 0.9rem 0.9rem; }
+
+  /* entering: long ease-out with each group's delay */
+  .projects.has-reveal [data-project].is-active :is(.project-index, .project-copy > p, .project-metrics > div, .tech-chip,
+    .project-copy .space-y-2 > li, .project-actions > *, .project-title-in, .project-visual) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease var(--d), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d);
+  }
+
+  .projects.has-reveal [data-project].is-active .project-visual::before,
+  .projects.has-reveal [data-project].is-active .project-visual::after {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.5s ease 0.75s, translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s;
+  }
+
+  [data-project] .project-index { --d: 0s; }
+  [data-project] .project-title-in { --d: 0.08s; }
+  [data-project] .project-visual { --d: 0.15s; }
+  [data-project] .project-copy > p:not(.project-index) { --d: 0.24s; }
+  [data-project] .project-metrics > div { --d: calc(0.34s + var(--i, 0) * 0.08s); }
+  [data-project] .tech-chip { --d: calc(0.42s + var(--i, 0) * 0.035s); }
+  [data-project] .project-copy .space-y-2 > li { --d: calc(0.52s + var(--i, 0) * 0.07s); }
+  [data-project] .project-actions > * { --d: 0.72s; }
+  [data-project] .project-actions > * + * { --d: 0.8s; }
+}
